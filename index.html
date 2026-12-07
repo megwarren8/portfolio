@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/home-theme-init.js?v=b041c128ee"></script>
 <title>Training Manuals, Onboarding Guides, Custom Tools | Megan Warren</title>
 <meta name="description" content="Training manuals, onboarding guides, how-to guides, and custom tools, written and built to order at a fixed price. Based in Boston, MA.">
 <link rel="canonical" href="https://megan-warren.com/">
@@ -12,8 +12,6 @@
 <meta name="theme-color" content="#FBF7FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1535" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared.css?v=eb12775a23">
-<script src="/theme.js?v=b86dcb6e61"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Megan Warren">
 <meta property="og:title" content="Training Manuals, Onboarding Guides, Custom Tools | Megan Warren">
@@ -184,199 +182,380 @@
  ]
 }
 </script>
-</head>
-<body>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk-var.woff2) format('woff2');font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#FBF7FC;--ink:#2E1F4A;--muted:#4A3D66;--accent:#6E5AA8;--panel:#F1E1F0;--chip:#E1F4F3;--btn:#2E1F4A;--btnink:#FBF7FC;--line:#6E5AA8;--surface:#fff;--iconA:#2BB7B3;--shelf:#2E1F4A;--pad:clamp(16px,3vw,32px);color-scheme:light}
+[data-theme=dark]{--bg:#1F1535;--ink:#FBF7FC;--muted:#C9BEDC;--accent:#8FDED9;--panel:#2E1F4A;--chip:#2E1F4A;--btn:#8FDED9;--btnink:#1F1535;--line:#8FDED9;--surface:#2E1F4A;--iconA:#8FDED9;--shelf:#2E1F4A;color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.ic{width:22px;height:22px;flex:none}
+
+/* ---------- header: identity | navigation | actions ---------- */
+.hd{max-width:1180px;margin:0 auto;padding:0 var(--pad);min-height:68px;display:flex;align-items:center;gap:28px}
+.id{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.mk{width:38px;height:38px;flex:none;display:block;border-radius:9px}
+.mk svg{width:100%;height:100%;display:block}
+.mk-d{display:none}
+[data-theme=dark] .mk-l{display:none}[data-theme=dark] .mk-d{display:block}
+.id .txt{display:flex;flex-direction:column;gap:4px}
+.nm{font-weight:700;font-size:1.18rem;line-height:1;letter-spacing:-.012em;white-space:nowrap}
+.wm{width:168px;height:auto;display:block}.wm-d{display:none}
+[data-theme=dark] .wm-l{display:none}[data-theme=dark] .wm-d{display:block}
+.role{font-size:.8rem;line-height:1;color:var(--muted);font-weight:500;white-space:nowrap}
+.main{margin-left:auto;display:flex;gap:26px}
+.main a{font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.main a:hover{text-decoration:underline;text-underline-offset:.25em}
+.tools{display:flex;align-items:center;gap:16px;flex:none}
+.pill{border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.vr{width:1px;height:26px;background:var(--muted);opacity:.35}
+.theme{appearance:none;background:transparent;border:0;color:var(--ink);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 5px;position:relative}
+.theme .ts-track{position:relative;display:block;flex:none;box-sizing:border-box;width:46px;height:26px;border:1.5px solid var(--muted);border-radius:999px;background:var(--surface)}
+@media (hover:hover){.theme:hover .ts-track{border-color:var(--accent)}}
+.theme .ts-knob{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--ink);transition:transform .18s ease}
+.theme .ts-ic{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px}
+.theme .ts-sun{left:5px;color:var(--bg)}.theme .ts-moon{left:25px;color:var(--muted)}
+:root[data-theme=dark] .theme .ts-knob{transform:translateX(20px)}
+:root[data-theme=dark] .theme .ts-sun{color:var(--muted)}:root[data-theme=dark] .theme .ts-moon{color:var(--bg)}
+.theme .tb-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.theme .tl-night{display:none}:root[data-theme=dark] .theme .tl-night{display:inline}:root[data-theme=dark] .theme .tl-day{display:none}
+@media (max-width:760px){.theme{flex-direction:column;gap:3px;padding:0 4px}.theme .ts-track{width:36px;height:20px}.theme .ts-knob{width:13px;height:13px}:root[data-theme=dark] .theme .ts-knob{transform:translateX(16px)}.theme .ts-ic{width:10px;height:10px;margin-top:-5px}.theme .ts-sun{left:3.5px}.theme .ts-moon{left:19.5px}.theme .tb-label{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:nowrap;border:0;font-size:9px;font-weight:600;color:var(--muted);line-height:1}}
+@media (prefers-reduced-motion:reduce){.theme .ts-knob{transition:none}}
+@media (max-width:820px){.hd{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;row-gap:8px}.tools{margin-left:auto}.main{order:3;width:100%;margin:0;gap:8px;overflow-x:auto;padding:2px 0 10px}.main a{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}}
+@media (max-width:560px){.pill{display:none}.vr{display:none}}
+
+/* ---------- zone 1: the message and the action ---------- */
+.z2{max-width:1180px;margin:0 auto;padding:clamp(8px,2vh,24px) var(--pad) clamp(22px,3.6vh,38px);container-type:inline-size}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.status{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:.9rem;border-radius:999px;padding:5px 13px 5px 10px;background:var(--chip);white-space:nowrap}
+.status .ic{width:18px;height:18px}
+.where{margin:0;color:var(--muted);font-size:.92rem}
+.sep{opacity:.45;margin:0 .45em}.where .w{display:block}.where .sep{display:none}
+@media (min-width:900px){.where .w,.where .sep{display:inline}.where .sep{display:inline}}
+h1{margin:clamp(10px,2vh,20px) 0 0;font-weight:780;letter-spacing:-.035em;line-height:1.03;font-size:clamp(1.9rem,9.3cqi,3.2rem)}
+h1 .l{display:block;text-wrap:balance}
+@media (min-width:760px){h1{font-size:clamp(2.2rem,min(6.7cqi,11.5vh),5.4rem)}h1 .l{white-space:nowrap}}
+.row{display:grid;gap:18px 40px;margin-top:clamp(14px,2.6vh,28px)}
+.deck{margin:0;color:var(--muted);font-size:clamp(1rem,.92rem + .45vw,1.2rem);max-width:54ch;text-wrap:balance}
+.nw{white-space:nowrap}
+.act{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:0}
+.btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:46px;background:var(--btn);color:var(--btnink);white-space:nowrap}
+.mail{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.mail .ic{width:20px;height:20px}
+.mail>span{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--line);text-underline-offset:.2em}
+.promise{display:block;margin:0;color:var(--muted);font-size:.92rem;line-height:1.4}
+.promise img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.promise .s{display:block}
+@media (max-width:759px){.row{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:660px) and (min-width:760px){.me{display:none}.hd{height:60px}.z2{padding-bottom:16px}.row{margin-top:10px}.deck{font-size:1rem}}
+
+/* ---------- row: text | panel ---------- */
+.row{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}.left{justify-content:center}
+.left{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.panel{container-type:inline-size;position:relative;overflow:hidden;background:var(--shelf);border-radius:28px;min-height:clamp(290px,40vh,380px);transition:background-color .35s}
+.wall{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);display:flex;gap:var(--g);--cw:clamp(86px,22cqi,150px);--g:calc(var(--cw) * .1)}
+.wall .col{display:flex;flex-direction:column;gap:var(--g);flex:none}
+.wall .col:nth-child(4n+1){transform:translateY(calc(var(--cw) * -.35))}
+.wall .col:nth-child(4n+2){transform:translateY(calc(var(--cw) * .25))}
+.wall .col:nth-child(4n+3){transform:translateY(calc(var(--cw) * -.1))}
+.wall .col:nth-child(4n+4){transform:translateY(calc(var(--cw) * .5))}
+.bk{display:block;position:relative;width:var(--cw);aspect-ratio:132/212;flex:none;border-radius:3px;background-size:cover;background-position:top;background-color:#F3EFE6;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 18px -8px rgba(0,0,0,.55);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;outline-offset:3px}
+.signoff{display:flex;align-items:center;gap:18px}
+.me{flex:none;width:clamp(92px,9.5vw,132px);aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;object-position:50% 16%;background:#E2B3D6;display:block}
+@media (hover:hover){.bk:hover,.bk:focus-visible{transform:translateY(-8px) rotate(-2.5deg) scale(1.05);z-index:3;box-shadow:0 18px 26px -10px rgba(0,0,0,.65)}.bk:hover::after,.bk:focus-visible::after{opacity:1;transform:none}}
+.bk:focus-visible{outline:3px solid var(--iconA)}
+/* motion: small, purposeful, off for reduced-motion */
+body,.pill,.status,.btn,.theme .ts-track{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.btn{transition:transform .15s,box-shadow .15s,background-color .35s,color .35s}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(46,31,74,.5)}.btn:active{transform:none}.mail:hover .ic{transform:rotate(-9deg) scale(1.1)}}
+.mail .ic{transition:transform .2s}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes shelve{from{opacity:0;transform:translateY(26px) rotate(var(--r,5deg))}to{opacity:1;transform:none}}
+ @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+ @keyframes pop{0%{opacity:0;transform:scale(.4)}65%{transform:scale(1.22)}100%{opacity:1;transform:scale(1)}}
+ .bk{animation:shelve .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 45ms + 120ms)}
+ .me{animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.8s}
+ .status .ic{animation:pop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:.5s}
+}
+@media (max-width:759px){.row{grid-template-columns:minmax(0,1fr)}.panel{padding:10px;border-radius:22px}}
+@media (max-height:600px) and (min-width:760px){.z2{padding-top:2px;padding-bottom:8px}.row{margin-top:6px}.left{gap:8px}.act{gap:6px}h1{margin-top:6px}}
+/* ---------- below the fold ---------- */
+.stmt{margin:0;font-size:clamp(1.7rem,3.4vw,2.7rem);font-weight:700;letter-spacing:-.028em;line-height:1.1;max-width:22em;text-wrap:balance}
+body::before{content:"";display:block;height:7px;background:linear-gradient(90deg,#2FB67E 0 14.28%,#1E9BC9 0 28.56%,#EC4A6F 0 42.84%,#F2683C 0 57.12%,#6A5BD8 0 71.4%,#1FA9A1 0 85.68%,#EE8A1E 0)}
+[data-v=B]:not([data-theme=dark]){--shelf:#F1E3F2}
+[data-v=B] .wall{transform:translate(-50%,-50%) rotate(0deg)}
+[data-v=B] .wall .col:nth-child(4n+1){transform:translateY(calc(var(--cw) * -.2))}
+[data-v=B] .wall .col:nth-child(4n+2){transform:translateY(calc(var(--cw) * .3))}
+[data-v=B] .wall .col:nth-child(4n+3){transform:translateY(calc(var(--cw) * -.2))}
+[data-v=B] .wall .col:nth-child(4n+4){transform:translateY(calc(var(--cw) * .3))}
+[data-v=B]:not([data-theme=dark]) .bk{box-shadow:0 10px 18px -8px rgba(46,31,74,.45),0 1px 2px rgba(46,31,74,.2)}
+/* ================= below the fold ================= */
+:root{--rule:rgba(46,31,74,.14);--panel2:#F1E1F0}
+[data-theme=dark]{--rule:rgba(251,247,252,.16);--panel2:#3A2A5E}
+.band{background:var(--panel);padding:clamp(48px,7vw,88px) 0;transition:background-color .35s}
+.band .wrap,.sec,footer{max-width:1180px;margin-left:auto;margin-right:auto}
+.band .wrap{padding:0 var(--pad)}
+.seven{display:flex;gap:14px;margin-top:clamp(28px,4vw,48px)}
+.seven .bk{width:auto;flex:1 1 0;min-width:0;animation:none}
+.seven-cap{margin:18px 0 0;font-size:1.15rem;color:var(--muted)}
+@media (max-width:700px){.seven{flex-wrap:wrap;gap:10px}.seven .bk{flex:0 0 calc((100% - 30px)/4)}}
+.sec{padding:clamp(56px,8vw,104px) var(--pad) 0}
+.sec h2{margin:0;font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:760;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.lead{margin:12px 0 0;color:var(--muted);font-size:1.1rem;max-width:56ch;text-wrap:pretty}
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
+.wcard{border-radius:24px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:18px}
+.wcard.p1{background:#2E1F4A;color:#FBF7FC;--iconA:#8FDED9}
+.wcard.p2{background:var(--panel2);color:var(--ink)}
+.wcard .ic{width:44px;height:44px}
+.wcard h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:740;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.wcard ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.wcard li{padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);font-size:1.05rem;text-wrap:pretty}
+@media (max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4.6vw,52px) 0;border-top:1px solid var(--rule)}
+.feats{margin-top:12px}.feat:first-child{border-top:0}
+.feat:nth-child(even) .shot{order:2}
+.shot{position:relative;display:block;text-decoration:none}
+.shot::before{content:"";position:absolute;inset:6% -3% -7% 5%;background:var(--panel);border-radius:24px;transform:rotate(-2.2deg);transition:transform .35s}
+.feat:nth-child(even) .shot::before{inset:6% 5% -7% -3%;transform:rotate(2.2deg)}
+.shot img{position:relative;display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 34px -16px rgba(46,31,74,.5);border:1px solid var(--rule);transform:rotate(.8deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.shot:hover img{transform:rotate(0) translateY(-5px) scale(1.015)}.shot:hover::before{transform:rotate(-3.6deg)}.feat:nth-child(even) .shot:hover::before{transform:rotate(3.6deg)}}
+.kind{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--muted);margin:0 0 10px}
+.kind::before{content:"";width:28px;height:5px;border-radius:3px;background:var(--k)}
+.feat h3{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:760;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
+.feat h3 a{text-decoration:none}
+.feat h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--k);text-underline-offset:.15em}
+.feat p{margin:0;color:var(--muted);font-size:1.08rem;max-width:44ch;text-wrap:pretty}
+.feat .links{margin-top:14px;font-size:.98rem}.feat .links a{font-weight:600}
+.client{margin-top:20px;padding:22px 26px;border-radius:18px;background:var(--panel2)}
+.client p{margin:0;font-size:1.08rem;max-width:70ch;text-wrap:pretty}
+.more{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;font-weight:700}
+.more a{min-height:36px;display:inline-flex;align-items:center}
+@media (max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat .shot,.feat:nth-child(even) .shot{order:-1}}
+/* services */
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.gi{width:56px;height:56px;border-radius:16px;background:var(--panel2);display:grid;place-items:center;margin-bottom:16px;transition:transform .25s}
+.gi .ic{width:30px;height:30px}
+@media (hover:hover){.sg:hover .gi{transform:rotate(-7deg) scale(1.08)}}
+.sg h3{margin:0;font-size:1.4rem;font-weight:740;letter-spacing:-.02em}
+.sg ul{margin:14px 0 0;padding:0;list-style:none}
+.sg li{padding:16px 0;border-top:1px solid var(--rule)}
+.sg li b{display:block;font-size:1.05rem;margin-bottom:4px}
+.sg li span{color:var(--muted);font-size:.98rem;text-wrap:pretty}
+.ex{display:inline-block;margin-top:4px;font-weight:700;font-size:.95rem}
+.svc-note{margin:44px 0 0;padding:24px 28px;border-radius:18px;background:var(--panel2);font-size:1.15rem;max-width:68ch;text-wrap:pretty}
+@media (max-width:860px){.svc3{grid-template-columns:minmax(0,1fr)}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin:36px 0 0;padding:0;list-style:none}
+.nums li{padding:20px 0 26px;border-top:4px solid var(--c,#2BB7B3)}
+.nums li:nth-child(3n+2){--c:#6E5AA8}.nums li:nth-child(3n+3){--c:#C77FC9}
+.nums b{display:block;font-size:clamp(2.4rem,5vw,4rem);font-weight:780;letter-spacing:-.035em;line-height:1}
+.nums span{display:block;margin-top:8px;color:var(--muted);font-size:1.02rem;max-width:24ch}
+.stamp{margin:22px 0 0;color:var(--muted);font-size:.9rem}
+@media (max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* steps */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:44px 0 0;padding:0;list-style:none;counter-reset:s;position:relative}
+.tl::before,.tl::after{content:"";position:absolute;left:22px;right:calc(20% - 22px);top:21px;height:3px;border-radius:2px}
+.tl::before{background:var(--rule)}
+.tl::after{background:var(--iconA);transform:scaleX(var(--p,1));transform-origin:left;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.tl li{position:relative;padding-top:60px;counter-increment:s}
+.tl li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:760;display:grid;place-items:center;z-index:1}
+.tl b{display:block;font-size:1.12rem;margin-bottom:6px;letter-spacing:-.01em;text-wrap:balance}
+.tl span{color:var(--muted);font-size:.98rem;text-wrap:pretty}
+@media (max-width:860px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before,.tl::after{left:21px;right:auto;top:22px;bottom:22px;width:3px;height:auto}.tl::after{transform:scaleY(var(--p,1));transform-origin:top}.tl li{padding:2px 0 0 66px;min-height:44px}}
+/* faq */
+.faq{margin-top:32px;max-width:880px}
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:700;font-size:clamp(1.1rem,2vw,1.35rem);letter-spacing:-.015em;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--iconA);outline-offset:2px;border-radius:6px}
+.pm{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.3,.5,1),background-color .2s,color .2s}
+.pm svg{width:16px;height:16px}
+summary:hover .pm{background:var(--panel2)}
+details[open] .pm{transform:rotate(45deg);background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.ans{margin:0;padding:0 56px 26px 0;color:var(--muted);font-size:1.08rem;max-width:66ch;text-wrap:pretty}
+@media (prefers-reduced-motion:no-preference){@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}details[open] .ans{animation:open .3s ease}}
+/* hire */
+.hire{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;align-items:stretch}
+.about{display:flex;gap:24px;align-items:flex-start}
+.about img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 16%;flex:none}
+.about p{margin:0 0 18px;font-size:1.15rem;text-wrap:pretty}
+.contact{background:#2E1F4A;color:#FBF7FC;border-radius:28px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:20px;justify-content:center;--iconA:#8FDED9;--line:#8FDED9}
+.contact .q{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:760;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+.contact .btn{background:#8FDED9;color:#1F1535}
+.contact .promise{color:#D9CFEA}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);padding:10px 20px}
+@media (max-width:860px){.hire{grid-template-columns:minmax(0,1fr)}.about{flex-direction:column;gap:16px}}
+/* footer */
+footer{margin-top:clamp(64px,9vw,112px);padding:36px var(--pad) 44px;border-top:1px solid var(--rule)}
+.foot-top{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px;max-width:640px}
+.foot-links a{min-height:36px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+.foot-links a:hover{text-decoration:underline;text-underline-offset:.25em}
+.foot-copy{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+a:focus-visible,button:focus-visible{outline:3px solid var(--iconA);outline-offset:3px;border-radius:6px}
+
+/* review fixes: skip link, 44px tap targets, timeline reset */
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:16px;top:12px;background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.3);font-weight:700;text-decoration:none}
+.id{min-height:44px}
+.main a{min-height:44px;display:inline-flex;align-items:center}
+.pill{min-height:44px;display:inline-flex;align-items:center}
+.mail{min-height:44px}
+.more a{min-height:44px}
+.foot-links a{min-height:44px}
+.ex{min-height:44px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .3em}
+.tl.reset::after{transition:none}
+@media (max-width:560px){.pill{display:none}}
+
+/* guide fixes: reduced motion removes spatial transitions (color changes stay); accordion marker beside the label */
+@media (prefers-reduced-motion:reduce){.bk,.shot img,.shot::before,.mail .ic,.gi,.pm,.theme .ts-knob,.tl::after{transition:none}.btn{transition:background-color .35s,color .35s}}
+summary{justify-content:flex-start;gap:16px}
+.pm{order:-1}
+.ans{padding:0 0 26px 54px}
+@media (max-width:520px){.ans{padding-left:0}}
+
+@media (max-width:400px){.mail>span{white-space:normal;overflow-wrap:anywhere}.contact{padding:22px 18px}}
+
+/* footer: MW mark left, one tidy row of links, copyright underneath */
+footer{padding:44px var(--pad) 44px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;justify-content:flex-start}
+.foot-mark{flex:none;display:block;width:44px;height:44px;border-radius:10px}
+.foot-mark .mk{width:44px;height:44px}
+.foot-links{flex:1 1 360px;display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;max-width:none}
+@media (max-width:760px){.foot-links{justify-content:flex-start;flex-basis:100%}}
+.foot-copy{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+@media (min-width:761px){.foot-links{display:grid;grid-template-columns:repeat(5,max-content);gap:0 30px;justify-content:end;flex:1 1 auto}}
+@media (max-width:760px){.foot-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 16px;flex-basis:100%}}
+
+/* house rule: with reduced motion on, nothing moves. Animations are also opt-in (prefers-reduced-motion: no-preference) and end in their final state. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+
+.b0{background-image:url(/img/cover-trigonometry.webp)}
+.b1{background-image:url(/img/cover-derivatives.webp)}
+.b2{background-image:url(/img/cover-integrals.webp)}
+.b3{background-image:url(/img/cover-discrete-math.webp)}
+.b4{background-image:url(/img/cover-history-of-calculus.webp)}
+.b5{background-image:url(/img/cover-history-of-trigonometry.webp)}
+.b6{background-image:url(/img/cover-history-of-discrete-math.webp)}
+</style>
+</head><body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="wrap">
-<header class="top">
-  <a class="name" href="/"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></a>
-  <nav class="top-links" aria-label="Site">
-    <a href="/manuals/">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/">Canvas</a>
-    <a class="top-cta" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a>
-    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button>
-  </nav>
+
+<header class="hd">
+ <a class="id" href="/" aria-label="Megan Warren, Educator and Creative"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="38" height="38" loading="eager"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span>
+  <span class="txt"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></span></a>
+ <nav class="main" aria-label="Site"><a href="/manuals/">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/">Canvas</a></nav>
+ <div class="tools"><a class="pill" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><span class="vr" aria-hidden="true"></span>
+  <button class="theme" id="tog" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button></div>
 </header>
+
 <main id="main">
-<section class="hero" aria-labelledby="h1">
-  <div class="hero-text">
-    <p class="kicker"><span class="k-status">Taking new projects</span><span class="k-detail">Instructional design, tutoring, and custom tools | based in Boston, MA</span></p>
-    <h1 id="h1">Interactive resources that make learning enjoyable, and tools that give you back time for the work you love.</h1>
-    <p class="lede">I write onboarding guides, training manuals, and <span class="nw">how-to</span> guides for companies and nonprofits, and I build small web tools for jobs a team still does by hand. For schools and publishers, I write course textbooks and build Canvas pages. My seven free math books, the <b>Making STEM Make Sense</b> series, show how I work. I turn research on how people learn into clear steps and examples, and I put help where readers tend to get stuck.</p>
-    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
-    <p class="promise">Fixed price, agreed before any work starts. I reply within two business days.</p>
+<section>
+ <div class="z2">
+  <div class="top"><span class="status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 9h16M8 3v4M16 3v4"></path><path d="M9.5 14.5l2 2 3.5-4" stroke="var(--iconA)"></path></svg>
+Taking new projects</span><p class="where"><span class="w">Instructional design, tutoring, and custom tools</span><span class="sep" aria-hidden="true">|</span><span class="w">based in Boston, MA</span></p></div>
+  <h1 id="h1"><span class="l">Interactive resources</span> <span class="l">that make learning enjoyable.</span></h1>
+  <div class="row">
+   <div class="left"><p class="deck">I write onboarding guides, training manuals, and <span class="nw">how-to</span> guides for companies and nonprofits, and I build small web tools for jobs a team still does by hand.</p>
+   <div class="act">
+    <p class="ctas"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><!--email_off--><a class="mail" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg>
+<span>Email contact@megan-warren.com</span></a><!--/email_off--><!--/email_off--></p>
+    <div class="signoff"><img class="me" src="/img/megan-warren-640.webp" alt="Megan Warren, smiling, against a pink wall." width="128" height="128" loading="eager" fetchpriority="high" decoding="async"><p class="promise"><span class="s">Fixed price, agreed before any work starts.</span><span class="s">I reply within two business days.</span></p></div></div></div>
+   <div class="panel"><div class="wall"><div class="col"><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:0.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:0.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:1.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:1.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:1.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:1.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:2.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:2.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:2.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:2.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:3.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:3.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:3.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:3.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:4.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:4.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:4.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:4.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:5.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:5.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:5.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:5.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:6.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:6.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:6.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:6.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:7.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:7.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:7.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:7.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:8.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:8.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div></div></div>
   </div>
-  <img class="hero-photo" src="/img/megan-warren-640.webp" srcset="/img/megan-warren-320.webp 320w, /img/megan-warren-640.webp 640w" sizes="(min-width:960px) 340px, (min-width:700px) 260px, 200px" width="640" height="640" alt="Megan Warren, smiling, against a pink wall." loading="eager" fetchpriority="high" decoding="async">
+ </div>
+</section>
+<section class="band"><div class="wrap">
+ <p class="stmt">I turn research on how people learn into clear steps and examples, and I put help where readers tend to get stuck.</p>
+ <div class="seven"><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" aria-label="Trigonometry"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" aria-label="Derivatives"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" aria-label="Integrals"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" aria-label="Probability and Linear Algebra"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" aria-label="The History of Calculus"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" aria-label="The History of Trigonometry"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" aria-label="The History of Probability and Linear Algebra"></a></div>
+ <p class="seven-cap">My seven free math books, the <b>Making STEM Make Sense</b> series, show how I work.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="who"><h2 id="who">Who I work with</h2>
+ <div class="who">
+  <div class="wcard p1"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10" stroke="var(--iconA)"></path><path d="M3.5 6l1.3 1.3L7.5 4.5M3.5 12l1.3 1.3L7.5 10.5M3.5 18l1.3 1.3L7.5 16.5"></path></svg>
+<h3>Companies, small businesses, and nonprofits</h3><ul><li>Onboarding guides and training manuals a new hire can follow without asking anyone.</li><li>How-to guides, help pages, and small tools for the jobs your team still does by hand.</li></ul></div>
+  <div class="wcard p2"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" stroke="var(--iconA)"></path></svg>
+<h3>Publishers, schools, and teachers</h3><ul><li>Course textbooks, study guides, and slide decks, with math that prints cleanly and reads aloud correctly.</li><li>Canvas unit hubs and prep pages built from the materials you already have.</li></ul></div>
+ </div></section>
+
+<section class="sec" aria-labelledby="work"><h2 id="work">Featured work</h2><p class="lead">Four samples, all live. The Manuals, Custom tools, and Canvas pages have the rest.</p>
+ <div class="feats">
+  <article class="feat" style="--k:#2FB67E"><a class="shot" href="https://trigonometry.megan-warren.com/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/work-trigonometry.webp" width="560" height="350" alt=""></a>
+   <div><p class="kind">Course textbook</p><h3><a href="https://trigonometry.megan-warren.com/">Trigonometry</a></h3><p>A full course in four units, from right triangles to trig equations, with eight games and a slide deck for every lesson.</p><p class="links"><a href="/teacher-demo/">See the teacher side, with the AI tutor</a></p><p class="links">Every section on its own page: <a href="https://trigonometry.megan-warren.com/topics/">Trigonometry</a> · <a href="https://probability.megan-warren.com/topics/">Probability and Linear Algebra</a> · <a href="https://derivatives.megan-warren.com/topics/">Derivatives</a> · <a href="https://integrals.megan-warren.com/topics/">Integrals</a></p><p class="links">Look up one idea: <a href="https://trigonometry.megan-warren.com/topics/soh-cah-toa/">SOH CAH TOA</a> · <a href="https://trigonometry.megan-warren.com/topics/law-of-sines-and-the-law-of-cosines/">Law of sines and law of cosines</a> · <a href="https://derivatives.megan-warren.com/topics/what-is-a-derivative/">What is a derivative</a> · <a href="https://derivatives.megan-warren.com/topics/chain-rule/">Chain rule</a> · <a href="https://integrals.megan-warren.com/topics/fundamental-theorem-of-calculus/">Fundamental theorem of calculus</a> · <a href="https://integrals.megan-warren.com/topics/substitution/">Substitution</a> · <a href="https://probability.megan-warren.com/topics/bayes-rule-and-the-law-of-total-probability/">Bayes' rule</a> · <a href="https://probability.megan-warren.com/topics/eigenvalues-and-eigenvectors/">Eigenvalues and eigenvectors</a></p></div></article>
+  <article class="feat" style="--k:#1E9BC9"><a class="shot" href="https://www.asktheturtle.com/tools" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/tool-ask-the-turtle-800.webp" width="1120" height="700" alt=""></a>
+   <div><p class="kind">Custom tools</p><h3><a href="https://www.asktheturtle.com/tools">Fundraising calculators</a></h3><p>A gift range chart, an ask-amount suggester, and a donor retention and ROI calculator, open to anyone on Ask the Turtle’s site.</p></div></article>
+  <article class="feat" style="--k:#6A5BD8"><a class="shot" href="/canvas/#sample-hub" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/canvas-unit-hub-800.webp" width="1120" height="774" alt=""></a>
+   <div><p class="kind">Canvas course pages</p><h3><a href="/canvas/#sample-hub">Unit hub and prep pages</a></h3><p>One unit hub and six prep pages, built for Canvas from the Trigonometry book and its slides. Click through them the way a student would.</p></div></article>
+  <article class="feat" style="--k:#EC4A6F"><a class="shot" href="https://hellopaint.megan-warren.com/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/brand-hello-paint.webp" width="560" height="350" alt=""></a>
+   <div><p class="kind">Brand system</p><h3><a href="https://hellopaint.megan-warren.com/">A complete brand kit</a></h3><p>Hello Paint’s brand book, with 140 downloadable assets, social templates, looping animations, and every word of shop copy.</p></div></article>
+ </div>
+ <div class="client"><p class="kind" style="--k:#EE8A1E">Client work</p><p>I built the website and its tools for <a href="https://www.asktheturtle.com/">Ask the Turtle</a>, my husband’s fundraising consultancy in Boston. The site’s footer reads “Site and Tools by Megan Warren.”</p></div>
+ <p class="more"><a href="/manuals/">All seven books, the slides, and the games</a><a href="/custom-tools/">Every tool, the shop, and the brand kit</a><a href="/canvas/">The Canvas hub and prep pages</a></p>
 </section>
 
-<section aria-labelledby="who">
-  <h2 id="who">Who I work with</h2>
-  <ul class="who">
-    <li><b>Companies, small businesses, and nonprofits</b>
-      <ul>
-        <li>Onboarding guides and training manuals a new hire can follow without asking anyone.</li>
-        <li>How-to guides, help pages, and small tools for the jobs your team still does by hand.</li>
-      </ul>
-    </li>
-    <li><b>Publishers, schools, and teachers</b>
-      <ul>
-        <li>Course textbooks, study guides, and slide decks, with math that prints cleanly and reads aloud correctly.</li>
-        <li>Canvas unit hubs and prep pages built from the materials you already have.</li>
-      </ul>
-    </li>
-  </ul>
+<section class="sec" aria-labelledby="svc"><h2 id="svc">What I can build for you</h2>
+ <div class="svc3">
+  <div class="sg"><div class="gi"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10" stroke="var(--iconA)"></path><path d="M3.5 6l1.3 1.3L7.5 4.5M3.5 12l1.3 1.3L7.5 10.5M3.5 18l1.3 1.3L7.5 16.5"></path></svg>
+</div><h3>Guides and manuals</h3><ul>
+   <li><b>Onboarding guides and training manuals</b><span>One guide for a new hire’s first weeks, a workshop, or a volunteer program, with a print-ready workbook and answer key.</span></li>
+   <li><b>How-to guides and help pages</b><span>Step-by-step instructions for a product, a kit, or a process, with a picture wherever words fall short.</span></li>
+   <li><b>Certification and study guides</b><span>Practice with hints that give one step at a time instead of the answer, plus an answer key for whoever runs the session.</span></li></ul><a class="ex" href="/manuals/">Examples on the Manuals page</a></div>
+  <div class="sg"><div class="gi"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" stroke="var(--iconA)"></path></svg>
+</div><h3>Courses</h3><ul>
+   <li><b>Course textbooks</b><span>Full courses with lessons, practice, hints, and worked solutions, in math or another subject.</span></li>
+   <li><b>Slides and training decks</b><span>Step-by-step decks that walk a room through the material and end with a quick check for understanding.</span></li>
+   <li><b>Canvas course pages</b><span>Unit hubs and before-class prep pages, built from the book, slides, and handouts you already use.</span></li></ul><span class="ex">Examples on the <a href="/manuals/">Manuals</a> and <a href="/canvas/">Canvas</a> pages</span></div>
+  <div class="sg"><div class="gi"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.6V5a1 1 0 0 1 1-1h4.6a1.8 1.8 0 0 1 3.6 0H18a1 1 0 0 1 1 1v4.6a1.8 1.8 0 0 1 0 3.6V18a1 1 0 0 1-1 1h-4.6a1.8 1.8 0 0 0-3.6 0H5a1 1 0 0 1-1-1v-4.6a1.8 1.8 0 0 0 0-3.6Z" stroke="var(--iconA)"></path></svg>
+</div><h3>Tools and brands</h3><ul>
+   <li><b>Custom tools</b><span>A small web tool for one job your team does by hand, such as setting donation asks or finding prospects.</span></li>
+   <li><b>Websites</b><span>A small website for a practice, a shop, or a nonprofit, such as the one I built for Ask the Turtle.</span></li>
+   <li><b>Brand systems</b><span>A brand book, logos, templates, and ready-to-paste copy, such as the kit I made for Hello Paint.</span></li></ul><a class="ex" href="/custom-tools/">Examples on the Custom tools page</a></div>
+ </div>
+ <p class="svc-note">Each of my books has a print menu for every kind of reader and a read-aloud button that highlights each passage as it reads. Your guide can have both.</p>
 </section>
 
-<section aria-labelledby="work">
-  <h2 id="work">Featured work</h2>
-  <p class="intro">Four samples, all live. The Manuals, Custom tools, and Canvas pages have the rest.</p>
-  <div class="grid feature">
-    <article class="card">
-      <img loading="lazy" decoding="async" src="/img/work-trigonometry.webp" width="560" height="350" alt="The Trigonometry textbook’s opening screen, with its contents list and a game icon beside section 1.1.">
-      <div class="body">
-        <p class="kind">Course textbook</p>
-        <h3><a href="https://trigonometry.megan-warren.com/">Trigonometry</a></h3>
-        <p>A full course in four units, from right triangles to trig equations, with eight games and a slide deck for every lesson.</p>
-        <p class="links"><a href="/teacher-demo/">See the teacher side, with the AI tutor</a></p>
-        <p class="links">Every section on its own page: <a href="https://trigonometry.megan-warren.com/topics/">Trigonometry</a> · <a href="https://probability.megan-warren.com/topics/">Probability and Linear Algebra</a> · <a href="https://derivatives.megan-warren.com/topics/">Derivatives</a> · <a href="https://integrals.megan-warren.com/topics/">Integrals</a></p>
-      </div>
-    </article>
-    <article class="card">
-      <img loading="lazy" decoding="async" src="/img/tool-ask-the-turtle.webp" width="560" height="350" alt="Ask the Turtle’s free tools page: “Useful before you ever hire us,” buttons for three tools, and a pyramid of gifts for a $500K goal.">
-      <div class="body">
-        <p class="kind">Custom tools</p>
-        <h3><a href="https://www.asktheturtle.com/tools">Fundraising calculators</a></h3>
-        <p>A gift range chart, an ask-amount suggester, and a donor retention and ROI calculator, open to anyone on Ask the Turtle’s site.</p>
-      </div>
-    </article>
-    <article class="card">
-      <img loading="lazy" decoding="async" src="/img/canvas-unit-hub.webp" width="560" height="387" alt="The Trigonometry Unit 2 hub shown in a plain browser frame and a phone frame: unit goals with typeset math, under a purple Built for Canvas header.">
-      <div class="body">
-        <p class="kind">Canvas course pages</p>
-        <h3><a class="here" href="/canvas/#sample-hub">Unit hub and prep pages</a></h3>
-        <p>One unit hub and six prep pages, built for Canvas from the Trigonometry book and its slides. Click through them the way a student would.</p>
-      </div>
-    </article>
-    <article class="card">
-      <img loading="lazy" decoding="async" src="/img/brand-hello-paint.webp" width="560" height="350" alt="The Hello Paint brand kit hub: a sidebar of twelve numbered sections, the hello paint wordmark, and a search box for the kit.">
-      <div class="body">
-        <p class="kind">Brand system</p>
-        <h3><a href="https://hellopaint.megan-warren.com/">A complete brand kit</a></h3>
-        <p>Hello Paint’s brand book, with 140 downloadable assets, social templates, looping animations, and every word of shop copy.</p>
-      </div>
-    </article>
-  </div>
-  <div class="client">
-    <p class="kind">Client work</p>
-    <p>I built the website and its tools for <a href="https://www.asktheturtle.com/">Ask the Turtle</a>, my husband’s fundraising consultancy in Boston. The site’s footer reads “Site and Tools by Megan Warren.”</p>
-  </div>
-  <p class="more"><a href="/manuals/">All seven books, the slides, and the games</a><a href="/custom-tools/">Every tool, the shop, and the brand kit</a><a href="/canvas/">The Canvas hub and prep pages</a></p>
+<section class="sec" aria-labelledby="nums"><h2 id="nums">By the numbers</h2>
+ <ul class="nums" id="nums-list">
+  <li><b data-to="13">13</b><span>years teaching</span></li><li><b data-to="7">7</b><span>free books</span></li><li><b data-to="338">338</b><span>sections</span></li>
+  <li><b data-to="127073">127,073</b><span>math expressions with spoken labels</span></li><li><b data-to="71">71</b><span>interactive widgets</span></li><li><b data-to="23">23</b><span>games</span></li>
+  <li><b data-to="116">116</b><span>slide decks</span></li><li><b data-to="7163">7,163</b><span>slides</span></li><li><b data-to="3457">3,457</b><span>worked solutions</span></li></ul>
+ <p class="stamp">Book counts taken from the live books on November 1, 2026, about 3:35 pm ET.</p>
 </section>
 
-<section aria-labelledby="svc">
-  <h2 id="svc">What I can build for you</h2>
-  <div class="svc-groups">
-    <div class="svc-group">
-      <p class="kind">Guides and manuals</p>
-      <ul class="svc">
-        <li><b>Onboarding guides and training manuals</b><span>One guide for a new hire’s first weeks, a workshop, or a volunteer program, with a <span class="nw">print-ready</span> workbook and answer key.</span></li>
-        <li><b>How-to guides and help pages</b><span>Step-by-step instructions for a product, a kit, or a process, with a picture wherever words fall short.</span></li>
-        <li><b>Certification and study guides</b><span>Practice with hints that give one step at a time instead of the answer, plus an answer key for whoever runs the session.</span></li>
-      </ul>
-      <p class="svc-more"><a href="/manuals/">Examples on the Manuals page</a></p>
-    </div>
-    <div class="svc-group">
-      <p class="kind">Courses</p>
-      <ul class="svc">
-        <li><b>Course textbooks</b><span>Full courses with lessons, practice, hints, and worked solutions, in math or another subject.</span></li>
-        <li><b>Slides and training decks</b><span>Step-by-step decks that walk a room through the material and end with a quick check for understanding.</span></li>
-        <li><b>Canvas course pages</b><span>Unit hubs and <span class="nw">before-class</span> prep pages, built from the book, slides, and handouts you already use.</span></li>
-      </ul>
-      <p class="svc-more">Examples on the <a href="/manuals/">Manuals</a> and <a href="/canvas/">Canvas</a> pages</p>
-    </div>
-    <div class="svc-group">
-      <p class="kind">Tools and brands</p>
-      <ul class="svc">
-        <li><b>Custom tools</b><span>A small web tool for one job your team does by hand, such as setting donation asks or finding prospects.</span></li>
-        <li><b>Websites</b><span>A small website for a practice, a shop, or a nonprofit, such as the one I built for Ask the Turtle.</span></li>
-        <li><b>Brand systems</b><span>A brand book, logos, templates, and <span class="nw">ready-to-paste</span> copy, such as the kit I made for Hello Paint.</span></li>
-      </ul>
-      <p class="svc-more"><a href="/custom-tools/">Examples on the Custom tools page</a></p>
-    </div>
-  </div>
-  <p class="intro more-gap">Each of my books has a print menu for every kind of reader and a <span class="nw">read-aloud</span> button that highlights each passage as it reads. Your guide can have both.</p>
+<section class="sec" aria-labelledby="steps"><h2 id="steps">How a project runs</h2>
+ <ol class="tl" id="tl">
+  <li><b>Tell me what you need.</b><span>The subject, who will read it, and roughly how long. An outline is plenty.</span></li>
+  <li><b>Agree on a price and a date.</b><span>Both are fixed before I start.</span></li>
+  <li><b>I research before I write.</b><span>I learn who your readers are and what they already know, and I look up anything I’m not sure of.</span></li>
+  <li><b>Get the finished work.</b><span>You own all the files.</span></li>
+  <li><b>Keep it current.</b><span>I can teach your team to update it, or keep it up to date for you.</span></li></ol>
 </section>
 
-<section aria-labelledby="nums">
-  <h2 id="nums">By the numbers</h2>
-  <ul class="stats">
-    <li><b>13</b><span>years teaching</span></li>
-    <li><b>7</b><span>free books</span></li>
-    <li><b>338</b><span>sections</span></li>
-    <li><b>127,073</b><span>math expressions with spoken labels</span></li>
-    <li><b>71</b><span>interactive widgets</span></li>
-    <li><b>23</b><span>games</span></li>
-    <li><b>116</b><span>slide decks</span></li>
-    <li><b>7,163</b><span>slides</span></li>
-    <li><b>3,457</b><span>worked solutions</span></li>
-  </ul>
-  <p class="stamp">Book counts taken from the live books on November 1, 2026, about 3:35 pm ET.</p>
+<section class="sec" aria-labelledby="faq"><h2 id="faq">Questions clients ask</h2>
+ <div class="faq"><details open><summary>Couldn’t I just build this with AI?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">AI can write a page. It can’t tell which step will lose your new hire, and that is where a guide works or fails. I spent thirteen years finding the exact spot where people get stuck. I write for that spot: what comes first, which example to show, what to leave out. Before I write, I learn how your team does the job, so the guide fits your work, not a generic version of it. I use AI for drafts. Knowing what your readers need is what you hire me for.</p></details><details><summary>Do you only do math work?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">No. My samples are math books because math is what I taught. The method carries over to any subject or process: one action per step, a worked example for each new idea, hints where readers stall, and checks before anything ships.</p></details><details><summary>Is this a course platform?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">No. There is no subscription, no login, and nothing to renew. Guides and tools are files you own outright, and Canvas pages go into your own Canvas.</p></details><details><summary>Who writes it?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">Either of us. Send finished content, and I’ll build it. Send an outline, and I’ll write it too. Either way, you get one fixed price, quoted from the scope before any work starts.</p></details><details><summary>What isn’t a good fit?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">Enterprise software, anything that calls for a standing engineering team, and projects with no defined finish. If yours is one of those, I’ll say so in my first reply.</p></details></div>
 </section>
 
-<section aria-labelledby="steps">
-  <h2 id="steps">How a project runs</h2>
-  <ol class="steps">
-    <li><b>Tell me what you need.</b><span>The subject, who will read it, and roughly how long. An outline is plenty.</span></li>
-    <li><b>Agree on a price and a date.</b><span>Both are fixed before I start.</span></li>
-    <li><b>I research before I write.</b><span>I learn who your readers are and what they already know, and I look up anything I’m not sure of.</span></li>
-    <li><b>Get the finished work.</b><span>You own all the files.</span></li>
-    <li><b>Keep it current.</b><span>I can teach your team to update it, or keep it up to date for you.</span></li>
-  </ol>
-</section>
+<section class="sec" aria-labelledby="hire"><h2 id="hire">Work with me</h2>
+ <div class="hire">
+  <div class="about"><img src="/img/megan-warren-320.webp" alt="" width="132" height="132" loading="lazy" decoding="async"><div><p>I taught high school math for thirteen years. Most days, the job was to find the exact step where a student got stuck and the words that moved them past it. Now I take paid, remote projects in instructional design and technical writing for companies, nonprofits, small businesses, publishers, and schools. You work with me directly.</p><p><a class="btn alt" href="/Megan-Warren-Resume.pdf">My resume (one-page PDF)</a></p></div></div>
+  <div class="contact"><p class="q">What guide or tool do you wish existed?</p><p class="ctas"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><a class="mail" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg>
+<span>Email contact@megan-warren.com</span></a></p><p class="promise">I reply within two business days, with a quote or a question.</p></div>
+ </div></section>
 
-<section aria-labelledby="faq">
-  <h2 id="faq">Questions clients ask</h2>
-  <dl class="faq">
-    <div><dt>Couldn’t I just build this with AI?</dt><dd>AI can write a page. It can’t tell which step will lose your new hire, and that is where a guide works or fails. I spent thirteen years finding the exact spot where people get stuck. I write for that spot: what comes first, which example to show, what to leave out. Before I write, I learn how your team does the job, so the guide fits your work, not a generic version of it. I use AI for drafts. Knowing what your readers need is what you hire me for.</dd></div>
-    <div><dt>Do you only do math work?</dt><dd>No. My samples are math books because math is what I taught. The method carries over to any subject or process: one action per step, a worked example for each new idea, hints where readers stall, and checks before anything ships.</dd></div>
-    <div><dt>Is this a course platform?</dt><dd>No. There is no subscription, no login, and nothing to renew. Guides and tools are files you own outright, and Canvas pages go into your own Canvas.</dd></div>
-    <div><dt>Who writes it?</dt><dd>Either of us. Send finished content, and I’ll build it. Send an outline, and I’ll write it too. Either way, you get one fixed price, quoted from the scope before any work starts.</dd></div>
-    <div><dt>What isn’t a good fit?</dt><dd>Enterprise software, anything that calls for a standing engineering team, and projects with no defined finish. If yours is one of those, I’ll say so in my first reply.</dd></div>
-  </dl>
-</section>
-
-<section aria-labelledby="hire">
-  <h2 id="hire">Work with me</h2>
-  <div class="hire">
-    <div class="hire-about">
-      <p>I taught high school math for thirteen years. Most days, the job was to find the exact step where a student got stuck and the words that moved them past it. Now I take paid, remote projects in instructional design and technical writing for companies, nonprofits, small businesses, publishers, and schools. You work with me directly.</p>
-      <p><a class="btn alt" href="/Megan-Warren-Resume.pdf">My resume (one-page PDF)</a></p>
-    </div>
-    <div class="contact">
-      <p>What guide or tool do you wish existed?</p>
-      <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
-      <p class="promise">I reply within two business days, with a quote or a question.</p>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer>
-  <nav class="foot-links" aria-label="Pages">
-    <a href="/" aria-current="page">Home</a>
-    <a href="/manuals/">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/">Canvas</a>
-    <a href="https://books.megan-warren.com/">The free books</a>
-    <a href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">LinkedIn</a>
-    <!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off-->
-    <a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a>
-    <a href="https://github.com/megwarren8/portfolio">GitHub</a>
-    <a href="/site-privacy/">Privacy</a>
-  </nav>
-  <p>© 2026 Megan Warren · Educator and Creative · Boston</p>
-</footer>
-</div>
-</body>
-</html>
+<footer><div class="foot-top">
+ <a class="foot-mark" href="/" aria-label="Megan Warren, home"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span></a>
+ <nav class="foot-links" aria-label="Pages"><a href="/" aria-current="page">Home</a><a href="/manuals/">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/">Canvas</a><a href="https://books.megan-warren.com/">The free books</a><a href="https://www.linkedin.com/in/megan-warren-boston/">LinkedIn</a><!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off--><a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a><a href="https://github.com/megwarren8/portfolio">GitHub</a><a href="/site-privacy/">Privacy</a></nav></div>
+ <p class="foot-copy">© 2026 Megan Warren · Educator and Creative · Boston</p></footer>
+<script src="/home.js?v=2823a77aaa" defer></script></body></html>
