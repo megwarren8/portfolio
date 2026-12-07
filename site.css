@@ -192,7 +192,7 @@ a.k-detail:hover{text-decoration-thickness:4px}
 @media (prefers-reduced-motion:no-preference){.startdlg[open]{animation:sdin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sdin{from{opacity:0;transform:translateY(14px) scale(.98)}}}
 
 .canvas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.canvas-grid .card>img{aspect-ratio:1120/774;object-fit:cover}
+.canvas-grid .card>img{aspect-ratio:1680/1161;object-fit:cover}
 section#canvas-sec .cta-row{margin-top:28px}
 main>section:target h2,#canvas-sec h2{scroll-margin-top:90px}
 
@@ -209,10 +209,19 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 
 /* Manuals graphic: a real Check box from the Trigonometry EPUB, tapped open by a finger */
 .panel.reader{display:grid;place-items:center;align-self:center;padding:clamp(14px,3.2cqi,28px);background:var(--shelf);min-height:0}
-.reader .demo{container-type:inline-size;position:relative;width:min(100%,520px);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.6)}
-.reader .demo-in{position:relative;height:0;padding-bottom:var(--r,58.46%);transition:padding-bottom .6s cubic-bezier(.3,.7,.2,1)}
-.reader .sc{position:absolute;left:0;top:0;width:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-.reader .st{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .5s ease;pointer-events:none}
-.reader .st.on{opacity:1}
 .reader .tap{position:absolute;left:84cqi;top:96cqi;width:9cqi;height:9cqi;margin:-4.5cqi 0 0 -4.5cqi;border-radius:50%;background:rgba(46,31,74,.28);border:.5cqi solid #2E1F4A;box-shadow:0 0 0 1cqi rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:left .75s cubic-bezier(.4,.1,.2,1),top .75s cubic-bezier(.4,.1,.2,1),opacity .3s,transform .16s}
 .reader .tap.vis{opacity:1}.reader .tap.press{transform:scale(.72);background:rgba(43,183,179,.55)}
+
+/* Manuals graphic: real EPUB pages that tap themselves open and turn */
+.reader .demo{container-type:inline-size;position:relative;width:min(100%,430px,calc((100svh - 190px) * .684));min-width:250px}
+.reader .pgs{position:relative;height:0;padding-bottom:146.15%;perspective:1800px}
+.reader .pgx{position:absolute;inset:0;background:#fff;border-radius:6px 14px 14px 6px;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 26px 40px -18px rgba(0,0,0,.6)}
+.reader .pgx:nth-child(1){z-index:4}.reader .pgx:nth-child(2){z-index:3}.reader .pgx:nth-child(3){z-index:2}.reader .pgx:nth-child(4){z-index:1}
+.reader .pgx img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s ease}
+.reader .pgx img.on{opacity:1}
+.reader .pgx.turn{transition:transform 1s cubic-bezier(.55,.05,.35,1),opacity 1s ease-in;transform:rotateY(-108deg);opacity:.12}
+
+/* cards without a label row keep their colour as a top rule */
+.nokind .card{border-top:5px solid var(--k,#2FB67E)}
+.nokind .card:nth-child(7n+2){--k:#1E9BC9}.nokind .card:nth-child(7n+3){--k:#EC4A6F}.nokind .card:nth-child(7n+4){--k:#F2683C}.nokind .card:nth-child(7n+5){--k:#6A5BD8}.nokind .card:nth-child(7n+6){--k:#1FA9A1}.nokind .card:nth-child(7n+7){--k:#EE8A1E}
+.intro{text-wrap:balance}

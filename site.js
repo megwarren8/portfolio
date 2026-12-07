@@ -34,28 +34,41 @@
  });
 })();
 
-/* the Picture This panel: a finger taps Reveal the scene, then Describe this figure, and each opens */
+/* the reader panel: real EPUB pages; a finger taps things open, then the page turns */
 (function(){
- var demo=document.querySelector('.reader .demo');if(!demo)return;
- var inn=demo.querySelector('.demo-in'),sc=document.getElementById('sc'),st=[].slice.call(demo.querySelectorAll('.st')),tap=document.getElementById('tap');
- var R=['61.15%','107.7%','107.7%'],Y=[0,38.08,91.9];
- function show(n){st.forEach(function(e,i){e.classList.toggle('on',i===n)});inn.style.setProperty('--r',R[n]);sc.style.transform='translateY(-'+Y[n]+'cqi)'}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(1);return}
- var T=[],run=false;
- function at(ms,fn){T.push(setTimeout(fn,ms))}
+ var pgs=document.getElementById('pgs'),tap=document.getElementById('tap');if(!pgs||!tap)return;
+ var order=[].slice.call(pgs.querySelectorAll('.pgx')),n=order.length;
+ function imgs(p){return [].slice.call(p.querySelectorAll('img'))}
+ function show(p,k){imgs(p).forEach(function(e,i){e.classList.toggle('on',i===k)})}
+ function z(){order.forEach(function(p,i){p.style.zIndex=n-i})}
+ function taps(p){return (p.getAttribute('data-taps')||'').split(';').map(function(s){var a=s.split(',');return[+a[0],+a[1]]})}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(order[0],1);return}
+ var live=0,run=false;
+ function wait(ms,id){return new Promise(function(r){setTimeout(function(){r(id===live)},ms)})}
  function go(x,y){tap.style.left=x+'cqi';tap.style.top=y+'cqi'}
- function press(){tap.classList.add('press');setTimeout(function(){tap.classList.remove('press')},170)}
- function loop(){
-  show(0);tap.classList.remove('vis');go(84,96);
-  at(900,function(){tap.classList.add('vis');go(44.4,48.3)});
-  at(1900,press);at(2050,function(){show(1)});
-  at(4700,function(){go(44.4,89.4)});
-  at(5700,press);at(5850,function(){show(2)});
-  at(8200,function(){go(84,96)});
-  at(8800,function(){tap.classList.remove('vis')});
-  at(12400,loop);
+ async function cycle(id){
+  while(id===live){
+   var p=order[0],t=taps(p);
+   imgs(order[0]).forEach(function(e,i){e.classList.toggle('on',i===0)});
+   tap.classList.remove('vis');go(84,96);
+   if(!await wait(700,id))return;
+   for(var k=0;k<t.length;k++){
+    tap.classList.add('vis');go(t[k][0],t[k][1]);
+    if(!await wait(950,id))return;
+    tap.classList.add('press');
+    if(!await wait(170,id))return;tap.classList.remove('press');
+    show(p,k+1);
+    if(!await wait(k<t.length-1?1700:2500,id))return;
+   }
+   tap.classList.remove('vis');
+   if(!await wait(300,id))return;
+   p.classList.add('turn');
+   if(!await wait(1000,id))return;
+   p.style.transition='none';p.classList.remove('turn');order.push(order.shift());z();void p.offsetWidth;p.style.transition='';
+   show(p,0);
+  }
  }
- function stop(){T.forEach(clearTimeout);T=[];run=false}
- function start(){if(!run){run=true;loop()}}
- if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.3}).observe(demo)}else start();
+ function start(){if(!run){run=true;live++;cycle(live)}}
+ function stop(){run=false;live++}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.3}).observe(pgs)}else start();
 })();
