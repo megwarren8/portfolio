@@ -152,8 +152,9 @@ footer{max-width:1180px;margin:clamp(36px,5vw,56px) auto 0;padding:0 var(--pad) 
 @media (hover:hover){.foot-in:hover{transform:translateY(-2px);opacity:.85}}
 .foot-in:focus-visible{outline:3px solid var(--iconA);outline-offset:3px}
 .foot-mail .env{fill:none;stroke:var(--bg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.foot-etsy .etsy-g{fill:var(--bg)}
-.foot-books .bk-g{fill:var(--bg)}
+.foot-etsy .etsy-g{fill:#fff}
+.foot-li{color:#0A66C2}.foot-etsy{color:#F1641E}.foot-books{color:#FF8A00}
+.foot-books .bk-g{fill:#fff}
 .foot-links{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;margin:0}
 .foot-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:.25em}
