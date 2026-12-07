@@ -25,7 +25,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOW = os.path.join(HERE, ".github", "workflows", "deploy.yml")
-MUST_EXCLUDE = ["tools", "tests", "cache-exempt.txt"]
+MUST_EXCLUDE = ["tools", "tests", "functions", "cache-exempt.txt"]
 
 
 def main():

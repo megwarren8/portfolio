@@ -225,3 +225,11 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 .nokind .card{border-top:5px solid var(--k,#2FB67E)}
 .nokind .card:nth-child(7n+2){--k:#1E9BC9}.nokind .card:nth-child(7n+3){--k:#EC4A6F}.nokind .card:nth-child(7n+4){--k:#F2683C}.nokind .card:nth-child(7n+5){--k:#6A5BD8}.nokind .card:nth-child(7n+6){--k:#1FA9A1}.nokind .card:nth-child(7n+7){--k:#EE8A1E}
 .intro{text-wrap:balance}
+
+.sd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sd-done{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:10px 0}
+.sd-done[hidden],#sd-body[hidden]{display:none}
+.sd-ok{margin:0;font-size:1.25rem;font-weight:700;line-height:1.3}
+.sd-err a{color:inherit;font-weight:700}
+.startdlg .btn[disabled]{opacity:.6;cursor:progress}
+.sd-done:focus{outline:none}

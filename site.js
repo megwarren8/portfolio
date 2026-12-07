@@ -12,28 +12,41 @@
  }
 })();
 
-/* project form: a native dialog; sending builds an email in the visitor's own mail app */
+/* project form: a native dialog that posts to /api/contact (a Pages Function that emails Megan) */
 (function(){
  var d=document.getElementById('start'),f=document.getElementById('startform');
  if(!d||!f||typeof d.showModal!=='function')return;
- var err=document.getElementById('sd-err');
- document.querySelectorAll('[data-start]').forEach(function(b){b.addEventListener('click',function(){err.hidden=true;var k=b.getAttribute('data-kind');if(k&&f.elements.kind)f.elements.kind.value=k;d.showModal();var n=f.elements.name;if(n)n.focus()})});
+ var err=document.getElementById('sd-err'),body=document.getElementById('sd-body'),done=document.getElementById('sd-done'),btn=document.getElementById('sd-send'),t0=0;
+ function reset(){body.hidden=false;done.hidden=true;err.hidden=true;err.textContent='';btn.disabled=false;btn.textContent='Send'}
+ document.querySelectorAll('[data-start]').forEach(function(b){b.addEventListener('click',function(){reset();var k=b.getAttribute('data-kind');if(k&&f.elements.kind)f.elements.kind.value=k;t0=Date.now();d.showModal();f.elements.name.focus()})});
  d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){d.close()})});
  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+ function v(k){return (f.elements[k].value||'').trim()}
+ function fail(msg,fallback){
+  err.textContent='';err.appendChild(document.createTextNode(msg));
+  if(fallback){
+   var L=['Name: '+v('name'),'Email: '+v('email')];if(v('org'))L.push('Organization: '+v('org'));L.push('Needs: '+v('kind'),'','What it should do or cover:',v('what'));if(v('when'))L.push('','When: '+v('when'));
+   err.appendChild(document.createTextNode(' You can '));
+   var a=document.createElement('a');a.href='mailto:contact@megan-warren.com?subject='+encodeURIComponent('Project: '+v('kind'))+'&body='+encodeURIComponent(L.join('\r\n'));a.textContent='send it from your email app';err.appendChild(a);
+   err.appendChild(document.createTextNode(' or message me on LinkedIn.'));
+  }
+  err.hidden=false;btn.disabled=false;btn.textContent='Send';
+ }
  f.addEventListener('submit',function(e){
-  e.preventDefault();
-  var v=function(k){return (f.elements[k].value||'').trim()};
-  if(!v('name')||!v('what')){err.hidden=false;(v('name')?f.elements.what:f.elements.name).focus();return}
-  err.hidden=true;
-  var L=['Name: '+v('name')];
-  if(v('org'))L.push('Organization: '+v('org'));
-  L.push('Needs: '+v('kind'),'','What it should do or cover:',v('what'));
-  if(v('when'))L.push('','When: '+v('when'));
-  location.href='mailto:contact@megan-warren.com?subject='+encodeURIComponent('Project: '+v('kind'))+'&body='+encodeURIComponent(L.join('\r\n'));
-  d.close();
+  e.preventDefault();err.hidden=true;
+  if(!v('name')){fail('Add your name.');f.elements.name.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){fail('Add an email address I can reply to.');f.elements.email.focus();return}
+  if(!v('what')){fail('Add a sentence about what you need.');f.elements.what.focus();return}
+  btn.disabled=true;btn.textContent='Sending';
+  var data={name:v('name'),email:v('email'),org:v('org'),kind:v('kind'),what:v('what'),when:v('when'),website:v('website'),elapsed:Date.now()-t0};
+  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,status:r.status}},function(){return{ok:false,status:r.status}})})
+   .then(function(res){
+    if(res.ok){body.hidden=true;done.hidden=false;f.reset();done.focus();return}
+    fail(res.status===400?'Check your name, email, and message, then try again.':'That did not send.',res.status!==400);
+   },function(){fail('That did not send.',true)});
  });
 })();
-
 /* the reader panel: real EPUB pages; a finger taps things open, then the page turns */
 (function(){
  var pgs=document.getElementById('pgs'),tap=document.getElementById('tap');if(!pgs||!tap)return;

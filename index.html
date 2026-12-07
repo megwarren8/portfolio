@@ -388,7 +388,9 @@ details[open] .pm{transform:rotate(45deg);background:var(--btn);color:var(--btni
 .contact .btn{background:#8FDED9;color:#1F1535}
 .contact .promise{color:#D9CFEA}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);padding:10px 20px}
-@media (max-width:860px){.hire{grid-template-columns:minmax(0,1fr)}.about{flex-direction:column;gap:16px}}
+.about>div{min-width:0}.about .btn{white-space:normal;max-width:100%}
+@media (max-width:1040px){.hire{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.about{flex-direction:column;gap:16px}}
 /* footer */
 footer{margin-top:clamp(64px,9vw,112px);padding:36px var(--pad) 44px;border-top:1px solid var(--rule)}
 .foot-top{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
