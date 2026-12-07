@@ -39,7 +39,7 @@
   if(!v('what')){fail('Add a sentence about what you need.');f.elements.what.focus();return}
   btn.disabled=true;btn.textContent='Sending';
   var data={name:v('name'),email:v('email'),org:v('org'),kind:v('kind'),what:v('what'),when:v('when'),website:v('website'),elapsed:Date.now()-t0};
-  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  fetch('https://contact.megan-warren.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
    .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,status:r.status}},function(){return{ok:false,status:r.status}})})
    .then(function(res){
     if(res.ok){body.hidden=true;done.hidden=false;f.reset();done.focus();return}

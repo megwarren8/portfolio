@@ -3,7 +3,7 @@
 #
 # /privacy stays on the books hub's privacy page, because every book's footer
 # links megan-warren.com/privacy and that page is the one that covers them.
-# This site has no cookies and no analytics. Its one form, Start a project, posts to /api/contact.
+# This site has no cookies and no analytics. Its one form, Start a project, posts to the contact Worker at contact.megan-warren.com (see worker/).
 /privacy https://books.megan-warren.com/privacy/ 301
 /privacy/ https://books.megan-warren.com/privacy/ 301
 /privacy/* https://books.megan-warren.com/privacy/ 301

@@ -1,0 +1,23 @@
+name = "megan-warren-contact"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[observability]
+enabled = true
+
+# Same pattern as the books' feedback Worker: Cloudflare Email Service binding,
+# delivery fixed to the verified address, never written in any page.
+[[send_email]]
+name = "EMAIL"
+destination_address = "meganraewarren@gmail.com"
+
+# Per-IP rate limit: 5 submissions per 60 seconds per visitor.
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1122"
+simple = { limit = 5, period = 60 }
+
+# contact.megan-warren.com instead of workers.dev, so the visitor's browser does not
+# show the Cloudflare account name. The zone is already on Cloudflare.
+routes = [{ pattern = "contact.megan-warren.com", custom_domain = true }]

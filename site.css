@@ -231,3 +231,5 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 
 .panel.wallpanel{min-height:clamp(330px,60vh,500px);background:var(--shelf)}
 .wall.shots.big{--cw:clamp(130px,46cqi,260px)}
+
+@media (min-width:820px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}

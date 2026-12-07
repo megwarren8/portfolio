@@ -67,10 +67,8 @@ jobs:
             --exclude _site --exclude .git --exclude .github \
             --exclude README.md --exclude netlify.toml --exclude .gitignore \
             --exclude '*.command' --exclude '*.icns' --exclude run.sh --exclude deploy \
-            --exclude worker --exclude tools --exclude tests --exclude functions --exclude cache-exempt.txt
+            --exclude worker --exclude tools --exclude tests --exclude cache-exempt.txt
 
-      # wrangler picks up ./functions from the repo root (not from _site), so the
-      # form endpoint deploys as a Pages Function and is never published as a file.
       - name: Deploy to Cloudflare Pages
         if: steps.creds.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v3
