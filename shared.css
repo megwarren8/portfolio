@@ -104,7 +104,7 @@ footer{font-size:.85rem;color:var(--muted);padding:8px 0 32px}
 .grid+.grid{margin-top:16px}
 .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 @media print{.top-links{display:none}.card,.stats li,.contact{box-shadow:none;border:1px solid #ccc}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Site chrome added at launch: the page nav, the footer nav, and the phone CTA bar. */
 a.name{color:var(--ink);text-decoration:none}
 a.name:hover .nm{text-decoration:underline}
