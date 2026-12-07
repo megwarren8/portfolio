@@ -199,12 +199,7 @@ main>section:target h2,#canvas-sec h2{scroll-margin-top:90px}
 /* bigger graphic: fills the height of the intro */
 main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch}
 .pagehero.big .pagehero-text{align-self:center}
-.panel.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(6px,1.4cqi,10px);padding:clamp(8px,1.8cqi,14px);min-height:clamp(330px,60vh,500px);background:var(--shelf)}
-.mosaic .sh{width:auto;height:auto;aspect-ratio:auto;min-width:0;min-height:0;border-radius:10px}
-.mosaic .t1{grid-area:1/1/3/3}.mosaic .t2{grid-area:1/3}.mosaic .t3{grid-area:1/4}.mosaic .t4{grid-area:2/3}.mosaic .t5{grid-area:2/4}
-.mosaic .t6{grid-area:3/1}.mosaic .t7{grid-area:3/2}.mosaic .t8{grid-area:3/3/5/5}.mosaic .t9{grid-area:4/1/5/3}
-@media (max-width:860px){main>section.pagehero.big{grid-template-columns:1fr}.panel.mosaic{min-height:0;aspect-ratio:1/1}}
-
+@media (max-width:860px){main>section.pagehero.big{grid-template-columns:1fr}.panel.wallpanel{min-height:clamp(300px,86vw,420px)}}
 .sd-act .btn.alt{text-decoration:underline;text-decoration-color:var(--iconA);text-decoration-thickness:2px;text-underline-offset:.2em}
 
 /* Manuals graphic: a real Check box from the Trigonometry EPUB, tapped open by a finger */
@@ -233,3 +228,6 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 .sd-err a{color:inherit;font-weight:700}
 .startdlg .btn[disabled]{opacity:.6;cursor:progress}
 .sd-done:focus{outline:none}
+
+.panel.wallpanel{min-height:clamp(330px,60vh,500px);background:var(--shelf)}
+.wall.shots.big{--cw:clamp(130px,46cqi,260px)}
