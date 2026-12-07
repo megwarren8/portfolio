@@ -11,9 +11,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FBF7FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1535" media="(prefers-color-scheme: dark)">
+
 <link rel="preload" href="/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared.css?v=eb12775a23">
-<script src="/theme.js?v=b86dcb6e61"></script>
+<link rel="stylesheet" href="/site.css?v=104dddc522">
+<script src="/home-theme-init.js?v=6e002d6fe9"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Megan Warren">
 <meta property="og:title" content="Training Manual and Onboarding Guide Writer | Megan Warren">
@@ -94,24 +95,24 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="wrap">
-<header class="top">
-  <a class="name" href="/"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></a>
-  <nav class="top-links" aria-label="Site">
-    <a href="/manuals/" aria-current="page">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/">Canvas</a>
-    <a class="top-cta" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a>
-    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button>
-  </nav>
+<header class="hd">
+ <a class="id" href="/" aria-label="Megan Warren, Educator and Creative"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="38" height="38" loading="eager"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span>
+  <span class="txt"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></span></a>
+ <nav class="main" aria-label="Site"><a href="/manuals/" aria-current="page">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/">Canvas</a></nav>
+ <div class="tools"><a class="pill" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><span class="vr" aria-hidden="true"></span>
+  <button class="theme" id="tog" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button></div>
 </header>
 <main id="main">
-<section aria-labelledby="h1">
-  <p class="kicker"><span class="k-status">Taking new projects</span><span class="k-detail">Technical writing and instructional design, based in Boston, MA</span></p>
+<section class="pagehero" aria-labelledby="h1">
+<div class="pagehero-text"><p class="kicker"><span class="k-status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 9h16M8 3v4M16 3v4"></path><path d="M9.5 14.5l2 2 3.5-4" stroke="var(--iconA)"></path></svg>Taking new projects</span><span class="k-detail">Technical writing and instructional design, based in Boston, MA</span></p>
   <h1 id="h1">Training manuals and onboarding guides people can follow on the first read</h1>
   <p class="lede">I write onboarding guides, training manuals, <span class="nw">how-to</span> guides, and study guides for companies, nonprofits, small businesses, publishers, and schools. Thirteen years in high school math classrooms taught me to write for the reader who is stuck, not the one who already knows.</p>
-    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
-    <p class="promise">Fixed price, agreed before any work starts. I reply within two business days.</p>
+    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg><span class="u">Email <span class="nw">contact@megan-warren.com</span></span></a><!--/email_off--></p>
+    <p class="promise">Fixed price, agreed before any work starts. I reply within two business days.</p></div>
+<div class="panel" aria-hidden="false"><div class="wall"><div class="col"><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:0.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:0.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:1.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:1.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:1.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:1.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:2.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:2.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:2.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:2.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:3.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:3.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:3.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:3.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:4.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:4.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:4.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:4.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:5.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:5.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:5.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b4" href="https://books.megan-warren.com/" data-t="The History of Calculus" data-i="4" style="--i:5.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:6.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:6.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b5" href="https://books.megan-warren.com/" data-t="The History of Trigonometry" data-i="5" style="--i:6.0;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b6" href="https://books.megan-warren.com/" data-t="The History of Probability and Linear Algebra" data-i="6" style="--i:6.6;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:7.2;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:7.8;--r:-5deg" aria-hidden="true" tabindex="-1"></a></div><div class="col"><a class="bk b0" href="https://trigonometry.megan-warren.com/" data-t="Trigonometry" data-i="0" style="--i:7.0;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b1" href="https://derivatives.megan-warren.com/" data-t="Derivatives" data-i="1" style="--i:7.6;--r:5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b2" href="https://integrals.megan-warren.com/" data-t="Integrals" data-i="2" style="--i:8.2;--r:-5deg" aria-hidden="true" tabindex="-1"></a><a class="bk b3" href="https://probability.megan-warren.com/" data-t="Probability and Linear Algebra" data-i="3" style="--i:8.8;--r:5deg" aria-hidden="true" tabindex="-1"></a></div></div></div>
 </section>
 
 <section aria-labelledby="what">
@@ -244,17 +245,12 @@
 
 <section aria-labelledby="faq">
   <h2 id="faq">Questions clients ask about manuals</h2>
-  <dl class="faq">
-    <div><dt>Couldn’t I just build this with AI?</dt><dd>AI can write a page. It can’t tell which step will lose your new hire, and that is where a guide works or fails. I spent thirteen years finding the exact spot where people get stuck. I write for that spot: what comes first, which example to show, what to leave out. Before I write, I learn how your team does the job, so the guide fits your work, not a generic version of it. I use AI for drafts. Knowing what your readers need is what you hire me for.</dd></div>
-    <div><dt>Do you only do math work?</dt><dd>No. My samples are math books because math is what I taught. The method carries over to any subject or process: one action per step, a worked example for each new idea, hints where readers stall, and checks before anything ships.</dd></div>
-    <div><dt>Is this a course platform?</dt><dd>No. There is no subscription, no login, and nothing to renew. Guides and tools are files you own outright, and Canvas pages go into your own Canvas.</dd></div>
-    <div><dt>Who writes it?</dt><dd>Either of us. Send finished content, and I’ll build it. Send an outline, and I’ll write it too. Either way, you get one fixed price, quoted from the scope before any work starts.</dd></div>
-  </dl>
+  <div class="faq"><details open><summary>Couldn’t I just build this with AI?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">AI can write a page. It can’t tell which step will lose your new hire, and that is where a guide works or fails. I spent thirteen years finding the exact spot where people get stuck. I write for that spot: what comes first, which example to show, what to leave out. Before I write, I learn how your team does the job, so the guide fits your work, not a generic version of it. I use AI for drafts. Knowing what your readers need is what you hire me for.</p></details><details><summary>Do you only do math work?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">No. My samples are math books because math is what I taught. The method carries over to any subject or process: one action per step, a worked example for each new idea, hints where readers stall, and checks before anything ships.</p></details><details><summary>Is this a course platform?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">No. There is no subscription, no login, and nothing to renew. Guides and tools are files you own outright, and Canvas pages go into your own Canvas.</p></details><details><summary>Who writes it?<span class="pm"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></summary><p class="ans">Either of us. Send finished content, and I’ll build it. Send an outline, and I’ll write it too. Either way, you get one fixed price, quoted from the scope before any work starts.</p></details></div>
 </section>
 
 <section aria-labelledby="steps">
   <h2 id="steps">How a project runs</h2>
-  <ol class="steps">
+  <ol class="tl" id="tl">
     <li><b>Tell me what you need.</b><span>The subject, who will read it, and roughly how long. An outline is plenty.</span></li>
     <li><b>Agree on a price and a date.</b><span>Both are fixed before I start.</span></li>
     <li><b>I research before I write.</b><span>I learn who your readers are and what they already know, and I look up anything I’m not sure of.</span></li>
@@ -262,29 +258,21 @@
     <li><b>Keep it current.</b><span>I can teach your team to update it, or keep it up to date for you.</span></li>
   </ol>
   <div class="contact">
-    <p>What guide do you wish your team had?</p>
-    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
+    <p class="q">What guide do you wish your team had?</p>
+    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg><span class="u">Email <span class="nw">contact@megan-warren.com</span></span></a><!--/email_off--></p>
     <p class="promise">I reply within two business days, with a quote or a question.</p>
   </div>
   <p class="more"><a href="/custom-tools/">Need a tool instead of a guide? See custom tools</a><a href="/canvas/">Teaching in Canvas? See Canvas course pages</a></p>
 </section>
 </main>
 
-<footer>
-  <nav class="foot-links" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/manuals/" aria-current="page">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/">Canvas</a>
-    <a href="https://books.megan-warren.com/">The free books</a>
-    <a href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">LinkedIn</a>
-    <!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off-->
-    <a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a>
-    <a href="https://github.com/megwarren8/portfolio">GitHub</a>
-    <a href="/site-privacy/">Privacy</a>
-  </nav>
-  <p>© 2026 Megan Warren · Educator and Creative · Boston</p>
-</footer>
-</div>
+<footer><div class="foot-top">
+ <a class="foot-mark" href="/" aria-label="Megan Warren, home"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span></a>
+ <nav class="foot-links" aria-label="Pages"><a href="/">Home</a><a href="/manuals/" aria-current="page">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/">Canvas</a><a href="https://books.megan-warren.com/">The free books</a><a href="https://www.linkedin.com/in/megan-warren-boston/">LinkedIn</a><!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off--><a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a><a href="https://github.com/megwarren8/portfolio">GitHub</a><a href="/site-privacy/">Privacy</a></nav></div>
+ <p class="foot-copy">© 2026 Megan Warren · Educator and Creative · Boston</p></footer>
+<script src="/site.js?v=b6e5056ddc" defer></script>
 </body>
 </html>

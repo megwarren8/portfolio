@@ -11,9 +11,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FBF7FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1535" media="(prefers-color-scheme: dark)">
+
 <link rel="preload" href="/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared.css?v=eb12775a23">
-<script src="/theme.js?v=b86dcb6e61"></script>
+<link rel="stylesheet" href="/site.css?v=104dddc522">
+<script src="/home-theme-init.js?v=6e002d6fe9"></script>
 <link rel="stylesheet" href="/canvas.css?v=69cdc59ddf">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Megan Warren">
@@ -95,24 +96,24 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="wrap">
-<header class="top">
-  <a class="name" href="/"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></a>
-  <nav class="top-links" aria-label="Site">
-    <a href="/manuals/">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/" aria-current="page">Canvas</a>
-    <a class="top-cta" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a>
-    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button>
-  </nav>
+<header class="hd">
+ <a class="id" href="/" aria-label="Megan Warren, Educator and Creative"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="38" height="38" loading="eager"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span>
+  <span class="txt"><span class="nm">Megan Warren</span><span class="role">Educator and Creative</span></span></a>
+ <nav class="main" aria-label="Site"><a href="/manuals/">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/" aria-current="page">Canvas</a></nav>
+ <div class="tools"><a class="pill" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><span class="vr" aria-hidden="true"></span>
+  <button class="theme" id="tog" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Turn on night mode"><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M3.2 12.8l1.35-1.35M11.45 4.55l1.35-1.35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></span><span class="tb-label"><span class="tl-day">Day</span><span class="tl-night">Night</span></span></button></div>
 </header>
 <main id="main">
-<section aria-labelledby="h1">
-  <p class="kicker"><span class="k-status">Taking new projects</span><span class="k-detail">Canvas course design</span></p>
+<section class="pagehero" aria-labelledby="h1">
+<div class="pagehero-text"><p class="kicker"><span class="k-status"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 9h16M8 3v4M16 3v4"></path><path d="M9.5 14.5l2 2 3.5-4" stroke="var(--iconA)"></path></svg>Taking new projects</span><span class="k-detail">Canvas course design</span></p>
   <h1 id="h1">Canvas course pages, built from your course materials</h1>
   <p class="lede">I turn the book, slides, and handouts you already use into Canvas pages. Students get one hub per unit with everything linked, and a short prep page before each lesson. I taught high school math for thirteen years and work remotely from Boston.</p>
-    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
-    <p class="promise">Fixed price, agreed before any work starts. I reply within two business days.</p>
+    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg><span class="u">Email <span class="nw">contact@megan-warren.com</span></span></a><!--/email_off--></p>
+    <p class="promise">Fixed price, agreed before any work starts. I reply within two business days.</p></div>
+<div class="panel framed"><img src="/img/canvas-phones.webp" width="560" height="387" alt="" loading="eager" decoding="async"></div>
 </section>
 
 <section aria-labelledby="look">
@@ -999,7 +1000,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">鈥
 
 <section aria-labelledby="steps">
   <h2 id="steps">How a Canvas project runs</h2>
-  <ol class="steps">
+  <ol class="tl" id="tl">
     <li><b>Tell me which course and which units.</b><span>Send what you already have: the book, the slides, the handouts. An outline of the units is plenty.</span></li>
     <li><b>Agree on a price and a date.</b><span>Both are fixed before I start.</span></li>
     <li><b>I research before I build.</b><span>I study your course, your students, and how your Canvas is set up, and I look up anything I鈥檓 not sure of.</span></li>
@@ -1007,29 +1008,21 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">鈥
     <li><b>Keep them current.</b><span>I can teach you to update them, or keep them up to date for you.</span></li>
   </ol>
   <div class="contact">
-    <p>Want Canvas pages built from your course materials?</p>
-    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com">Email <span class="nw">contact@megan-warren.com</span></a><!--/email_off--></p>
+    <p class="q">Want Canvas pages built from your course materials?</p>
+    <p class="cta-row"><a class="btn" href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">Message me on LinkedIn</a><!--email_off--><a class="btn alt" href="mailto:contact@megan-warren.com"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6" stroke="var(--iconA)"></path></svg><span class="u">Email <span class="nw">contact@megan-warren.com</span></span></a><!--/email_off--></p>
     <p class="promise">I reply within two business days, with a quote or a question.</p>
   </div>
   <p class="more"><a href="/manuals/">See manuals and guides</a><a href="/">See the full portfolio</a></p>
 </section>
 </main>
 
-<footer>
-  <nav class="foot-links" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/manuals/">Manuals</a>
-    <a href="/custom-tools/">Custom tools</a>
-    <a href="/canvas/" aria-current="page">Canvas</a>
-    <a href="https://books.megan-warren.com/">The free books</a>
-    <a href="https://www.linkedin.com/in/megan-warren-boston/" rel="me">LinkedIn</a>
-    <!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off-->
-    <a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a>
-    <a href="https://github.com/megwarren8/portfolio">GitHub</a>
-    <a href="/site-privacy/">Privacy</a>
-  </nav>
-  <p>漏 2026 Megan Warren 路 Educator and Creative 路 Boston</p>
-</footer>
-</div>
+<footer><div class="foot-top">
+ <a class="foot-mark" href="/" aria-label="Megan Warren, home"><img class="mk mk-l" src="/img/mw-tile-plum.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="mk mk-d"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" >
+  <defs><linearGradient id="mwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E8CF"></stop><stop offset="0.24" stop-color="#30CBC9"></stop><stop offset="0.42" stop-color="#3D82D6"></stop><stop offset="0.58" stop-color="#5A50CC"></stop><stop offset="0.78" stop-color="#8A66E0"></stop><stop offset="1" stop-color="#C4ACF6"></stop></linearGradient></defs>
+  <path d="M25 20 L60 47 L95 20 L95 97 L60 70 L25 97 Z" fill="none" stroke="url(#mwg)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+</svg></span></a>
+ <nav class="foot-links" aria-label="Pages"><a href="/">Home</a><a href="/manuals/">Manuals</a><a href="/custom-tools/">Custom tools</a><a href="/canvas/" aria-current="page">Canvas</a><a href="https://books.megan-warren.com/">The free books</a><a href="https://www.linkedin.com/in/megan-warren-boston/">LinkedIn</a><!--email_off--><a href="mailto:contact@megan-warren.com">Email</a><!--/email_off--><a href="/Megan-Warren-Resume.pdf">Resume (PDF)</a><a href="https://github.com/megwarren8/portfolio">GitHub</a><a href="/site-privacy/">Privacy</a></nav></div>
+ <p class="foot-copy">漏 2026 Megan Warren 路 Educator and Creative 路 Boston</p></footer>
+<script src="/site.js?v=b6e5056ddc" defer></script>
 </body>
 </html>
