@@ -37,7 +37,7 @@
    seven free books are: steps in order, worked examples, hints where readers
    get stuck, a print menu, and a read-aloud button. Clients own the files and
    the source code.
-2. Custom web tools for one job a team does by hand. Examples: free
+2. Custom web tools built around how a team works. Examples: free
    fundraising calculators on asktheturtle.com/tools, and Prospect Finder, a
    private, login-gated tool that turns a nonprofit's name into a spreadsheet
    of contacts drawn from its IRS Form 990 filings.
