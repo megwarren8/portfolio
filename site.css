@@ -191,7 +191,7 @@ a.k-detail:hover{text-decoration-thickness:4px}
 .sd-fb a{color:var(--ink);font-weight:650}
 @media (prefers-reduced-motion:no-preference){.startdlg[open]{animation:sdin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sdin{from{opacity:0;transform:translateY(14px) scale(.98)}}}
 
-.canvas-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.canvas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .canvas-grid .card>img{aspect-ratio:1120/774;object-fit:cover}
 section#canvas-sec .cta-row{margin-top:28px}
 main>section:target h2,#canvas-sec h2{scroll-margin-top:90px}
@@ -199,12 +199,6 @@ main>section:target h2,#canvas-sec h2{scroll-margin-top:90px}
 /* bigger graphic: fills the height of the intro */
 main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch}
 .pagehero.big .pagehero-text{align-self:center}
-.panel.reader{background:var(--shelf);min-height:clamp(340px,58vw,520px)}
-.reader .book{position:absolute;left:50%;top:clamp(18px,3.6cqi,34px);width:min(84cqi,500px);margin-left:calc(min(84cqi,500px) / -2);aspect-ratio:624/1100;perspective:1700px;transform:rotate(-1.4deg)}
-.reader .pg{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff;border-radius:4px 10px 10px 4px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 22px 34px -14px rgba(0,0,0,.6);transform-origin:0 50%;backface-visibility:hidden}
-.reader .pg:nth-child(1){z-index:6}.reader .pg:nth-child(2){z-index:5}.reader .pg:nth-child(3){z-index:4}.reader .pg:nth-child(4){z-index:3}.reader .pg:nth-child(5){z-index:2}.reader .pg:nth-child(6){z-index:1}
-.reader .pg.turn{transition:transform .95s cubic-bezier(.55,.05,.35,1),opacity .95s ease-in,box-shadow .95s;transform:rotateY(-112deg);opacity:.15;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 14px -6px rgba(0,0,0,.3)}
-.reader .cap{position:absolute;left:clamp(14px,3cqi,26px);bottom:clamp(12px,2.4cqi,22px);margin:0;padding:5px 11px;border-radius:999px;background:rgba(251,247,252,.94);color:#2E1F4A;font-size:.8rem;font-weight:700}
 .panel.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(6px,1.4cqi,10px);padding:clamp(8px,1.8cqi,14px);min-height:clamp(330px,60vh,500px);background:var(--shelf)}
 .mosaic .sh{width:auto;height:auto;aspect-ratio:auto;min-width:0;min-height:0;border-radius:10px}
 .mosaic .t1{grid-area:1/1/3/3}.mosaic .t2{grid-area:1/3}.mosaic .t3{grid-area:1/4}.mosaic .t4{grid-area:2/3}.mosaic .t5{grid-area:2/4}
@@ -212,3 +206,13 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 @media (max-width:860px){main>section.pagehero.big{grid-template-columns:1fr}.panel.mosaic{min-height:0;aspect-ratio:1/1}}
 
 .sd-act .btn.alt{text-decoration:underline;text-decoration-color:var(--iconA);text-decoration-thickness:2px;text-underline-offset:.2em}
+
+/* Manuals graphic: a real Check box from the Trigonometry EPUB, tapped open by a finger */
+.panel.reader{display:grid;place-items:center;align-self:center;padding:clamp(14px,3.2cqi,28px);background:var(--shelf);min-height:0}
+.reader .demo{container-type:inline-size;position:relative;width:min(100%,520px);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.6)}
+.reader .demo-in{position:relative;height:0;padding-bottom:var(--r,58.46%);transition:padding-bottom .6s cubic-bezier(.3,.7,.2,1)}
+.reader .st{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .45s ease,top .7s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.reader .st.on{opacity:1}
+.reader .demo.s3 .st{top:-38.27cqi}
+.reader .tap{position:absolute;left:84cqi;top:96cqi;width:9cqi;height:9cqi;margin:-4.5cqi 0 0 -4.5cqi;border-radius:50%;background:rgba(46,31,74,.28);border:.5cqi solid #2E1F4A;box-shadow:0 0 0 1cqi rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:left .75s cubic-bezier(.4,.1,.2,1),top .75s cubic-bezier(.4,.1,.2,1),opacity .3s,transform .16s}
+.reader .tap.vis{opacity:1}.reader .tap.press{transform:scale(.72);background:rgba(43,183,179,.55)}

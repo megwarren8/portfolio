@@ -34,17 +34,30 @@
  });
 })();
 
-/* the open-book panel: pages from the Trigonometry EPUB turn one after another */
+/* the Check box panel: a finger taps Hint 1, Hint 2 and Show solution, and each opens */
 (function(){
- var book=document.querySelector('.reader .book');
- if(!book||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- var order=[].slice.call(book.querySelectorAll('.pg')),n=order.length,t=null,busy=false;
- function z(){order.forEach(function(p,i){p.style.zIndex=n-i})}
- function turn(){
-  if(busy||document.hidden)return;busy=true;var top=order[0];top.classList.add('turn');
-  setTimeout(function(){top.style.transition='none';top.classList.remove('turn');order.push(order.shift());z();void top.offsetWidth;top.style.transition='';busy=false},1000);
+ var demo=document.querySelector('.reader .demo');if(!demo)return;
+ var inn=demo.querySelector('.demo-in'),st=[].slice.call(demo.querySelectorAll('.st')),tap=document.getElementById('tap');
+ var R=['61.15%','71.54%','88.08%','107.7%'];
+ function show(n){st.forEach(function(e,i){e.classList.toggle('on',i===n)});inn.style.setProperty('--r',R[n]);demo.classList.toggle('s3',n===3)}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(2);return}
+ var T=[],run=false;
+ function at(ms,fn){T.push(setTimeout(fn,ms))}
+ function go(x,y){tap.style.left=x+'cqi';tap.style.top=y+'cqi'}
+ function press(){tap.classList.add('press');setTimeout(function(){tap.classList.remove('press')},170)}
+ function loop(){
+  show(0);tap.classList.remove('vis');go(84,96);
+  at(900,function(){tap.classList.add('vis');go(44.6,37.1)});
+  at(1900,press);at(2050,function(){show(1)});
+  at(4300,function(){go(44.6,54.6)});
+  at(5150,press);at(5300,function(){show(2)});
+  at(7500,function(){go(44.6,78.5)});
+  at(8350,press);at(8500,function(){show(3)});
+  at(9000,function(){go(84,92)});
+  at(9600,function(){tap.classList.remove('vis')});
+  at(12800,loop);
  }
- function start(){if(!t)t=setInterval(turn,4300)}
- function stop(){clearInterval(t);t=null}
- if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.35}).observe(book)}else start();
+ function stop(){T.forEach(clearTimeout);T=[];run=false}
+ function start(){if(!run){run=true;loop()}}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.3}).observe(demo)}else start();
 })();
