@@ -155,6 +155,7 @@ footer{max-width:1180px;margin:clamp(36px,5vw,56px) auto 0;padding:0 var(--pad) 
 .foot-etsy .etsy-g{fill:#fff}
 .foot-li{color:#0A66C2}.foot-etsy{color:#F1641E}.foot-books{color:#FF8A00}
 .foot-books .bk-g{fill:#fff}
+.foot-gh{color:#181717}.foot-gh .gh-g{fill:#fff}:root[data-theme=dark] .foot-gh{color:#fff}:root[data-theme=dark] .foot-gh .gh-g{fill:#181717}
 .foot-links{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;margin:0}
 .foot-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:.25em}
