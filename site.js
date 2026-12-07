@@ -34,28 +34,26 @@
  });
 })();
 
-/* the Check box panel: a finger taps Hint 1, Hint 2 and Show solution, and each opens */
+/* the Picture This panel: a finger taps Reveal the scene, then Describe this figure, and each opens */
 (function(){
  var demo=document.querySelector('.reader .demo');if(!demo)return;
- var inn=demo.querySelector('.demo-in'),st=[].slice.call(demo.querySelectorAll('.st')),tap=document.getElementById('tap');
- var R=['61.15%','71.54%','88.08%','107.7%'];
- function show(n){st.forEach(function(e,i){e.classList.toggle('on',i===n)});inn.style.setProperty('--r',R[n]);demo.classList.toggle('s3',n===3)}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(2);return}
+ var inn=demo.querySelector('.demo-in'),sc=document.getElementById('sc'),st=[].slice.call(demo.querySelectorAll('.st')),tap=document.getElementById('tap');
+ var R=['61.15%','107.7%','107.7%'],Y=[0,38.08,91.9];
+ function show(n){st.forEach(function(e,i){e.classList.toggle('on',i===n)});inn.style.setProperty('--r',R[n]);sc.style.transform='translateY(-'+Y[n]+'cqi)'}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(1);return}
  var T=[],run=false;
  function at(ms,fn){T.push(setTimeout(fn,ms))}
  function go(x,y){tap.style.left=x+'cqi';tap.style.top=y+'cqi'}
  function press(){tap.classList.add('press');setTimeout(function(){tap.classList.remove('press')},170)}
  function loop(){
   show(0);tap.classList.remove('vis');go(84,96);
-  at(900,function(){tap.classList.add('vis');go(44.6,37.1)});
+  at(900,function(){tap.classList.add('vis');go(44.4,48.3)});
   at(1900,press);at(2050,function(){show(1)});
-  at(4300,function(){go(44.6,54.6)});
-  at(5150,press);at(5300,function(){show(2)});
-  at(7500,function(){go(44.6,78.5)});
-  at(8350,press);at(8500,function(){show(3)});
-  at(9000,function(){go(84,92)});
-  at(9600,function(){tap.classList.remove('vis')});
-  at(12800,loop);
+  at(4700,function(){go(44.4,89.4)});
+  at(5700,press);at(5850,function(){show(2)});
+  at(8200,function(){go(84,96)});
+  at(8800,function(){tap.classList.remove('vis')});
+  at(12400,loop);
  }
  function stop(){T.forEach(clearTimeout);T=[];run=false}
  function start(){if(!run){run=true;loop()}}
