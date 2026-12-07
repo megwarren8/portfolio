@@ -142,16 +142,16 @@ main>section>h2{margin:0;font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:760;le
 .contact .cta-row{margin:0}
 .contact .promise{color:#D9CFEA;margin:0}
 /* footer */
-footer{max-width:1180px;margin:clamp(64px,9vw,112px) auto 0;padding:44px var(--pad) 44px;border-top:1px solid var(--rule)}
-.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+footer{max-width:1180px;margin:clamp(36px,5vw,56px) auto 0;padding:0 var(--pad) 28px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px;border-top:1px solid var(--rule);padding-top:18px}
 .foot-mark{flex:none;display:block;width:44px;height:44px;border-radius:10px}
 .foot-mark .mk{width:44px;height:44px}
-.foot-links{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,max-content);gap:0 30px;justify-content:end;margin:0}
+.foot-links{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;margin:0}
 .foot-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:.25em}
 .foot-links a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--iconA);text-underline-offset:.35em}
-.foot-copy{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:var(--muted);font-size:.92rem}
-@media (max-width:760px){.foot-links{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 16px;flex-basis:100%;justify-content:start}}
+.foot-copy{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+@media (max-width:760px){.foot-links{gap:0 20px;flex-basis:100%;justify-content:flex-start}}
 /* small screens */
 @media (max-width:860px){main>section.pagehero{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before,.tl::after{left:21px;right:auto;top:22px;bottom:22px;width:3px;height:auto}.tl::after{transform:scaleY(var(--p,1));transform-origin:top}.tl li{padding:2px 0 0 66px;min-height:44px}.faq .ans{padding-left:0}}
 @media (max-width:520px){.faq .ans{padding-left:0}}
@@ -233,3 +233,5 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 .wall.shots.big{--cw:clamp(130px,46cqi,260px)}
 
 @media (min-width:820px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.nokind .card .body p{text-wrap:pretty}

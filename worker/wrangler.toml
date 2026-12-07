@@ -2,6 +2,10 @@ name = "megan-warren-contact"
 main = "src/index.js"
 compatibility_date = "2026-01-01"
 
+# contact.megan-warren.com instead of workers.dev, so the visitor's browser does not
+# show the Cloudflare account name. The zone is already on Cloudflare.
+routes = [{ pattern = "contact.megan-warren.com", custom_domain = true }]
+
 [observability]
 enabled = true
 
@@ -17,7 +21,3 @@ name = "LIMITER"
 type = "ratelimit"
 namespace_id = "1122"
 simple = { limit = 5, period = 60 }
-
-# contact.megan-warren.com instead of workers.dev, so the visitor's browser does not
-# show the Cloudflare account name. The zone is already on Cloudflare.
-routes = [{ pattern = "contact.megan-warren.com", custom_domain = true }]

@@ -65,8 +65,9 @@ export default {
     if (!name || !what || !EMAIL_RE.test(email)) return json({ ok: false, error: "Check your name, email, and message." }, 400, origin);
 
     try {
-      await env.EMAIL.send({ to: DESTINATION, from: FROM, replyTo: { email }, ...buildEmail({ name, email, org, kind, what, when }) });
-    } catch {
+      await env.EMAIL.send({ to: DESTINATION, from: FROM, replyTo: { email, name }, ...buildEmail({ name, email, org, kind, what, when }) });
+    } catch (e) {
+      console.error("send failed", e && e.code, e && e.message);
       return json({ ok: false, error: "That did not send. Try again in a moment." }, 502, origin);
     }
     return json({ ok: true }, 200, origin);
