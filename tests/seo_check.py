@@ -190,7 +190,6 @@ MONEY_WORDS = {
     "/": ("training manual", "onboarding guide", "custom tool", "instructional design", "technical writing"),
     "/manuals/": ("training manual", "onboarding guide", "instructional design", "technical writing"),
     "/custom-tools/": ("custom tool", "fundraising"),
-    "/canvas/": ("canvas", "unit hub", "prep page"),
 }
 # Title keyword requirement, separate from body: the title is the ad.
 # Since the 2026-10-29 launch every title leads with the offer and keeps the
@@ -199,13 +198,12 @@ TITLE_WORDS = {
     "/": ("training manuals", "onboarding guides", "custom tools"),
     "/manuals/": ("training manual", "onboarding guide"),
     "/custom-tools/": ("custom tools",),
-    "/canvas/": ("canvas",),
 }
 # Pages that sell something and must say so in machine-readable form.
-SERVICE_REQUIRED = {"/", "/manuals/", "/custom-tools/", "/canvas/"}
+SERVICE_REQUIRED = {"/", "/manuals/", "/custom-tools/"}
 
 # Pages that have their own Open Graph card under their own directory.
-OWN_CARD = {"/manuals/", "/custom-tools/", "/canvas/"}
+OWN_CARD = {"/manuals/", "/custom-tools/"}
 
 GEO_WORDS = ("boston", "massachusetts", "new england")
 
@@ -454,7 +452,7 @@ def check_page(path, doc):
 # must be named in shared.css's mobile hide rule.
 # Since the 2026-10-29 launch the nav is three short page links, which fit at
 # 320 px; only the LinkedIn button hides, because the phone CTA bar replaces it.
-MOBILE_NAV_KEEP = {"/manuals/", "/custom-tools/", "/canvas/"}
+MOBILE_NAV_KEEP = {"/manuals/", "/custom-tools/"}
 
 
 def check_mobile_nav(pages_html):

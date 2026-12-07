@@ -28,3 +28,8 @@
 /portfolio/ / 301
 /portfolio/* / 301
 /portfolio.html / 301
+
+# Canvas course pages became a section of the manuals page (12-07); keep old links alive.
+/canvas /manuals/ 301
+/canvas/ /manuals/ 301
+/canvas/* /manuals/ 301

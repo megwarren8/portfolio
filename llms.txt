@@ -27,7 +27,7 @@
 - Home and portfolio: https://megan-warren.com/
 - Training manuals and onboarding guides: https://megan-warren.com/manuals/
 - Custom tools: https://megan-warren.com/custom-tools/
-- Canvas course pages, with a live unit hub sample: https://megan-warren.com/canvas/
+- Canvas course pages, a section of the manuals page: https://megan-warren.com/manuals/#canvas
 - Privacy notice for this site: https://megan-warren.com/site-privacy/
 
 ## What she makes

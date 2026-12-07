@@ -1,7 +1,7 @@
 # Cloudflare Pages reads this file. HSTS and the content security policy
 # were added 10-30 (call sheet Q5): the site serves one script of its own
 # (theme.js) and nothing from any other origin, so the policy can be strict.
-# style-src keeps 'unsafe-inline' for the Canvas sample's inline styles.
+# style-src keeps 'unsafe-inline' for the style attributes on the page graphics.
 # connect-src is 'self', not 'none': the site makes no requests of its own,
 # but 'none' blocked Lighthouse's same-origin robots.txt fetch (10-31). Before it existed the site ran on Pages
 # defaults: nosniff and a referrer policy, but no frame or permissions policy,

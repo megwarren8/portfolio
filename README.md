@@ -7,7 +7,7 @@ Live at **[megan-warren.com](https://megan-warren.com)**: the portfolio of Megan
 - `/` home: who she works with, what she makes, the numbers, four featured pieces, how a project runs, FAQ, and how to hire her (the full galleries live on the service pages)
 - `/manuals/` training manuals, onboarding guides, how-to guides, and study guides
 - `/custom-tools/` Ask the Turtle's free tools, Prospect Finder (described, private), classroom tools, and the Rehearsal app in development
-- `/canvas/` Canvas unit hub and prep page samples (the only page that loads `canvas.css` and the KaTeX fonts)
+- Canvas course pages are a section of `/manuals/` (`#canvas`); `/canvas/` forwards there (see `_redirects`)
 - `/site-privacy/` the site's own privacy notice (noindex, linked from every footer; `/privacy` still forwards to the books hub's privacy page, which every book's footer links)
 - `404.html` the not-found page
 
@@ -26,6 +26,6 @@ python3 tests/check_deploy_excludes.py
 
 After a deploy, `python3 tests/seo_check.py` checks the live site.
 
-When `shared.css`, `canvas.css` or `theme.js` changes, update its `?v=` stamp on every page (the 404 inlines a copy of `shared.css`, so paste the new sheet into it too).
+When `shared.css`, `site.css`, `site.js` or `theme.js` changes, update its `?v=` stamp on every page (the 404 inlines a copy of `shared.css`, so paste the new sheet into it too).
 
 © 2026 Megan Warren. The site code is MIT licensed (see `LICENSE`); the written content and images are all rights reserved (see `COPYRIGHT.md`).
