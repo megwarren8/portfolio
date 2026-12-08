@@ -2,14 +2,14 @@
 
    EDIT THE WORD LIST HERE, in one place. The page itself ships the resting phrase as plain text
    ("...to make your day to day more enjoyable."), which is what search engines, no-JS visitors, reduced-motion
-   visitors and screen readers get. This file runs the list once per entry of ROTATE_HOLDS (the second pass is faster),
+   visitors and screen readers get. This file runs the list once per entry of ROTATE_HOLDS (two passes),
    then lands back on the resting phrase and stays there. It does nothing under prefers-reduced-motion. */
-var ROTATE_WORDS=['learning','studying','practicing','teaching','tutoring','explaining','training','onboarding','documenting','planning','presenting','rehearsing','painting','branding','marketing'];
-/* How long each word stays, in milliseconds, per pass: the first pass at 1.3 s a word, the second faster at 0.9 s, then it lands. */
-window.ROTATE_HOLDS=window.ROTATE_HOLDS||[1300,900];
-/* VARIANT SWITCH (off until chosen): true makes the underline fit each word's exact width, with the text after the word sliding to follow.
-   Turning it on only adds the class rw-fit to the h1 (styles in index.html); false leaves the headline exactly as before. */
-window.ROTATE_FIT=window.ROTATE_FIT===undefined?false:window.ROTATE_FIT;
+var ROTATE_WORDS=['learning','studying','practicing','teaching','tutoring','explaining','training','onboarding','documenting','planning','presenting','rehearsing','painting','marketing'];
+/* How long each word stays, in milliseconds, per pass: both passes at 1.3 s a word, then it lands. */
+window.ROTATE_HOLDS=window.ROTATE_HOLDS||[1300,1300];
+/* UNDERLINE FITS THE WORD (chosen by Megan 12-08, on by default): true makes the underline fit each word's exact width, with the text after the word sliding to follow.
+   Turning it on only adds the class rw-fit to the h1 (styles in index.html); set it to false to go back to the fixed-width underline. */
+window.ROTATE_FIT=window.ROTATE_FIT===undefined?true:window.ROTATE_FIT;
 
 /* Controls are invisible until needed (WCAG 2.2.2 is met by a control that is always reachable):
    - mouse: they appear while the pointer is over the headline or the control row;
@@ -62,7 +62,7 @@ window.ROTATE_FIT=window.ROTATE_FIT===undefined?false:window.ROTATE_FIT;
  var rep=document.createElement('button');rep.type='button';rep.className='rw-ctl rw-replay';rep.setAttribute('aria-label','Replay the changing word');rep.hidden=true;
  rep.innerHTML='<svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"></path></svg><span class="rw-t">Replay</span>';
  bar.appendChild(btn);bar.appendChild(rep);h.classList.add('rw-live');
- if(window.ROTATE_FIT)fitStart();
+ if(window.ROTATE_FIT)fitStart();else h.classList.remove('rw-fit');
  function kbFocus(){var a=document.activeElement;return !!(a&&bar.contains(a)&&a.matches&&a.matches(':focus-visible'))}
  function reveal(ms){bar.classList.add('show');clearTimeout(showT);if(ms)showT=setTimeout(function(){if(!hoverIn&&!userPaused&&!kbFocus())bar.classList.remove('show')},ms)}
  function unreveal(){clearTimeout(showT);showT=setTimeout(function(){if(!hoverIn&&!userPaused&&!kbFocus())bar.classList.remove('show')},500)}
