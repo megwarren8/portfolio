@@ -142,9 +142,17 @@
     current-section marker in it) is reachable from anywhere on the page */
  var fab=document.createElement('button');fab.type='button';fab.className='menu-fab';fab.hidden=true;
  fab.setAttribute('aria-label','Menu');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','site-menu');fab.setAttribute('aria-haspopup','dialog');
- fab.innerHTML=btn.innerHTML;document.body.appendChild(fab);
+ fab.innerHTML=btn.innerHTML;
  var hdr=document.querySelector('header'),opener=btn;
- if(hdr&&'IntersectionObserver' in window)new IntersectionObserver(function(es){fab.hidden=es[0].isIntersecting}).observe(hdr);
+ /* right after the header in the DOM, so it is the first Tab stop after the header while it shows */
+ if(hdr)hdr.insertAdjacentElement('afterend',fab);else document.body.appendChild(fab);
+ /* shown only while the header is off screen, and never while the form card or the footer is on screen
+    (so it cannot cover a field, the Send button or a footer link) */
+ if(hdr&&'IntersectionObserver' in window){
+  var seen=new Map();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen.set(e.target,e.isIntersecting)});fab.hidden=false;seen.forEach(function(v){if(v)fab.hidden=true})});
+  [hdr,document.querySelector('.contact'),document.querySelector('footer')].forEach(function(e){if(e)io.observe(e)});
+ }
  function openMenu(from){
   opener=from;
   if(!menu)build();
