@@ -129,7 +129,7 @@
    return '<li class="has-sub"><div class="cur-row"><a href="'+p[1]+'" aria-current="page">'+p[0]+'</a>'+
     '<button class="sub-t" type="button" aria-expanded="true" aria-controls="menu-secs" aria-label="Sections on this page">'+CHEV+'</button></div>'+
     '<ul class="sub" id="menu-secs">'+secs.map(function(x){return li(esc(x.textContent.trim()),'#'+x.id)}).join('')+'</ul></li>';
-  }).join('')+li('Making STEM Make Sense (free books)','https://books.megan-warren.com/')+'</ul></nav>';
+  }).join('')+li('Canvas course pages','/manuals/#canvas')+li('Making STEM Make Sense (free books)','https://books.megan-warren.com/')+'</ul></nav>';
   var hire=document.getElementById('hire');
   h+='<nav aria-label="Work with me"><h2>Work with me</h2><ul>'+li('Go to the contact form',hire?'#hire':'/#hire')+'<li><button type="button" data-menu-start>Start a project</button></li>'+
      li('My resume (one-page PDF)','/Megan-Warren-Resume.pdf')+li('Message me on LinkedIn',LINKEDIN)+'<li><a href="mailto:'+MAIL+'" aria-label="Email Megan Warren at '+MAIL+'">'+MAIL+'</a></li>'+'</ul></nav></div>';
