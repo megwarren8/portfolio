@@ -52,7 +52,7 @@ main>section.pagehero{padding-top:clamp(16px,3vh,32px);display:grid;grid-templat
 .k-status{display:inline-flex;align-items:center;gap:.55em;font-weight:700;border-radius:999px;padding:5px 13px 5px 10px;background:var(--chip);white-space:nowrap;color:var(--ink)}
 .k-status .ic{width:18px;height:18px}
 .k-detail{color:var(--muted)}
-h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-height:1.05;font-size:clamp(2rem,7.6cqi,2.9rem);text-wrap:balance}
+h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-height:1.05;font-size:clamp(2.2rem,9cqi,3.4rem);text-wrap:balance}
 .lede{margin:clamp(14px,2.4vh,24px) 0 0;color:var(--muted);font-size:clamp(1.02rem,.94rem + .45vw,1.22rem);max-width:56ch;text-wrap:pretty}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:clamp(18px,3vh,28px) 0 0}
 .btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:46px;background:var(--btn-bg);color:var(--btn-ink);white-space:nowrap;transition:transform .15s,box-shadow .15s,background-color .35s,color .35s}
@@ -79,7 +79,7 @@ h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-he
 .panel.framed{background:var(--panel);display:grid;place-items:center;padding:clamp(14px,3cqi,26px)}
 .panel.framed img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 22px 36px -18px rgba(46,31,74,.55);border:1px solid var(--rule);transform:rotate(1.2deg)}
 /* sections */
-main>section>h2{margin:0;font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:760;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
 .intro{margin:12px 0 0;color:var(--muted);font-size:1.1rem;max-width:62ch;text-wrap:pretty}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,4vw,48px);margin:32px 0 0;padding:0;list-style:none}
 .svc li{padding:20px 0 26px;border-top:4px solid var(--c,#2BB7B3)}
