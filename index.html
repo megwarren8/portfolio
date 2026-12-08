@@ -356,7 +356,7 @@ body::before{content:"";display:block;height:7px;background:linear-gradient(90de
 .feat h3{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:760;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
 .feat h3 a{text-decoration:none}
 /* whole featured block is the click target (title link stretched); the other links in it sit above */
-.feat{cursor:pointer}.feat h3 a::after{content:"";position:absolute;inset:0;z-index:1}.feat .links{position:relative;z-index:2;cursor:auto}.feat:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:2px;border-radius:12px}.feat h3 a:focus-visible{outline:none}
+.feat{cursor:pointer}.feat h3 a::after{content:"";position:absolute;inset:0;z-index:1}.feat .links a{position:relative;z-index:2}.feat:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:2px;border-radius:12px}.feat h3 a:focus-visible{outline:none}
 .feat h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--k);text-underline-offset:.15em}
 .feat p{margin:0;color:var(--muted);font-size:1.08rem;max-width:44ch;text-wrap:pretty}
 .feat .links{margin-top:14px;font-size:.98rem}.feat .links a{font-weight:600}
