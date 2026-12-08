@@ -4,6 +4,7 @@
    (about 1.3 s a word: 1.0 s still, 0.3 s roll) and lands back on "your day to day", where it rests.
    It does nothing under prefers-reduced-motion. While it runs: a visible Pause/Play pill (WCAG 2.2.2) and it pauses
    while the pointer is over the headline. After the landing the pill gives way to a quiet Replay button.
+   The rolling words live in CSS (data-w plus ::before), not in the text, so the headline's text stays one clean sentence.
    Screen readers get the resting phrase once (a visually hidden copy); the rolling words are aria-hidden, no live region. */
 (function(){
  'use strict';
@@ -17,7 +18,7 @@
      items=[REST].concat(WORDS),els=[],seq=[],pos=0,cur=0,timer=null,userPaused=false,hover=false,seen=true,done=false;
  var sr=document.createElement('span');sr.className='sr';sr.textContent=REST;
  host.textContent='';host.appendChild(sr);
- items.forEach(function(w,k){var s=document.createElement('span');s.className='rw-w'+(k===0?' on':'');s.textContent=w;s.setAttribute('aria-hidden','true');host.appendChild(s);els.push(s)});
+ items.forEach(function(w,k){var s=document.createElement('span');s.className='rw-w'+(k===0?' on':'');s.setAttribute('data-w',w);s.setAttribute('aria-hidden','true');host.appendChild(s);els.push(s)});
  for(var p=0;p<PASSES;p++)for(var k=1;k<items.length;k++)seq.push(k);
  seq.push(0);
  var btn=document.createElement('button');btn.type='button';btn.className='rw-ctl';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Pause the changing word in the headline');
