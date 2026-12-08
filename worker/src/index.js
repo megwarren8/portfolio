@@ -9,7 +9,7 @@ const TAG = "[PROJECT INQUIRY]";
 
 const ORIGINS = ["https://megan-warren.com", "https://www.megan-warren.com"];
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-// Keep in sync with FORM_KINDS in components.js (the choices in "What can I create for you?", flattened from the groups).
+// Kinds an older cached page may still send (the form dropped the dropdown 12-08). Optional now.
 export const KINDS = ["Training manuals and guides", "Onboarding materials", "How-to guides and help articles", "Lessons, curricula, and study guides", "Small web tools and calculators", "Interactive resources (practice sets, quizzes, games)", "Websites and landing pages", "Presentations and slide decks", "Marketing and branding materials", "Something else, such as tutoring", "Not sure yet"];
 // Which page and spot the form was sent from, e.g. "manuals:work-with-me". A fixed shape; anything else is dropped.
 const SOURCE_RE = /^[a-z-]{1,24}:[a-z-]{1,24}$/;
@@ -31,13 +31,13 @@ const oneLine = (v, max) => clean(v, max).replace(/\s+/g, " ");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function buildEmail({ name, email, org, kind, what, when, source }) {
-  const subject = `${TAG} ${kind}, from ${name}`.slice(0, 200);
+  const subject = `${TAG} ${kind || "New message"}, from ${name}`.slice(0, 200);
   const lines = [`Name: ${name}`, `Email: ${email}`];
   if (org) lines.push(`Organization: ${org}`);
-  lines.push(`Needs: ${kind}`);
+  if (kind) lines.push(`Needs: ${kind}`);
   if (when) lines.push(`When: ${when}`);
   if (source) lines.push(`Page: ${source}`);
-  lines.push("", "What it should do or cover:", what, "", "Sent from a contact form on megan-warren.com.");
+  lines.push("", "What they have in mind:", what, "", "Sent from a contact form on megan-warren.com.");
   return { subject, text: lines.join("\n"), html: "<p>" + lines.map(esc).join("<br>") + "</p>" };
 }
 
@@ -66,7 +66,8 @@ export default {
 
     const name = oneLine(d.name, 120), email = oneLine(d.email, 200), org = oneLine(d.org, 160), when = oneLine(d.when, 160), what = clean(d.what, 3000);
     const source = SOURCE_RE.test(oneLine(d.source, 60)) ? oneLine(d.source, 60) : "";
-    const kind = KINDS.includes(d.kind) ? d.kind : "Something else";
+    // The form no longer asks for a kind (12-08). An old page still sends one; no kind at all is fine and the email just leaves the line out.
+    const kind = KINDS.includes(d.kind) ? d.kind : (oneLine(d.kind, 120) ? "Something else" : "");
     if (!name || !what || !EMAIL_RE.test(email)) return json({ ok: false, error: "Check your name, email, and message." }, 400, origin);
 
     try {

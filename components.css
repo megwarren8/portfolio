@@ -26,7 +26,7 @@ button.k-status:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 .sd-x{border:0;background:transparent;color:var(--ink);width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .sd-x:hover{background:var(--panel)}.sd-x .ic{width:22px;height:22px}
 .sd-body{display:flex;flex-direction:column;gap:14px}
-.sd-lede{margin:0;color:var(--muted)}
+.sd-lede{margin:0;color:var(--muted);text-wrap:balance}
 .sd-f{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:.95rem}
 .sd-f i{font-weight:500;font-style:normal;color:var(--muted)}
 .sd-f input,.sd-f select,.sd-f textarea{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:2px solid var(--rule,rgba(46,31,74,.45));border-radius:12px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}

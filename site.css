@@ -61,7 +61,7 @@ h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-he
 .btn.alt>span.u{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--line);text-underline-offset:.2em}
 @media (hover:hover){.btn.alt:hover{transform:none;box-shadow:none}.btn.alt:hover .ic{transform:rotate(-9deg) scale(1.1)}}
 .btn.alt .ic{width:20px;height:20px;transition:transform .2s}
-.promise{margin:14px 0 0;color:var(--muted);font-size:.95rem;max-width:52ch}
+.promise{text-wrap:balance;margin:14px 0 0;color:var(--muted);font-size:.95rem;max-width:52ch}
 /* the graphic beside the intro */
 .panel{container-type:inline-size;position:relative;overflow:hidden;background:var(--shelf);border-radius:28px;min-height:clamp(250px,34vh,340px)}
 .wall{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);display:flex;gap:var(--g);--cw:clamp(70px,16cqi,118px);--g:calc(var(--cw) * .1)}
@@ -99,7 +99,7 @@ main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;let
 .card h3{margin:0;font-size:1.3rem;font-weight:740;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--iconA);text-underline-offset:.15em}
-.card p{margin:0;color:var(--muted);font-size:1rem;text-wrap:pretty}
+.card p{margin:0;color:var(--muted);font-size:1rem;text-wrap:wrap}
 .card .links{margin-top:auto;padding-top:8px;font-size:.95rem}
 .card .links a{font-weight:600;display:inline-block;padding-block:4px}
 .card h3 a{display:inline-block;padding-block:2px}
@@ -108,6 +108,13 @@ main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;let
 .card:has(h3 a){cursor:pointer}
 .card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .card .links a{position:relative;z-index:2}
+.card p a:not(.x){position:relative;z-index:2}
+.links.jl{overflow:hidden;padding:2px 0}
+.links.jl .jl-in{display:flex;flex-wrap:wrap;margin-left:-16px}
+.links.jl .jl-in>a{position:relative;padding:4px 0 4px 16px;display:block}
+.links.jl .jl-in>a::before{content:"\00b7";position:absolute;left:5px;top:4px;color:var(--muted);font-weight:700}
+.links.jl .jl-lead{padding:4px 4px 4px 16px;display:block}
+.links.jl .jl-lead+a{padding-left:0}.links.jl .jl-lead+a::before{display:none}
 .card:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:3px}
 .card h3 a:focus-visible{outline:none}
 .card .links{cursor:auto}
@@ -128,19 +135,15 @@ main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;let
 .tl li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:760;display:grid;place-items:center;z-index:1}
 .tl b{display:block;font-size:1.12rem;margin-bottom:6px;letter-spacing:-.01em;text-wrap:balance}
 .tl span{color:var(--muted);font-size:.98rem;text-wrap:pretty}
-/* questions (an accordion) */
-.faq{margin-top:32px;max-width:880px}
-.faq details{border-top:1px solid var(--rule)}.faq details:last-child{border-bottom:1px solid var(--rule)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;align-items:center;gap:16px;font-weight:700;font-size:clamp(1.1rem,2vw,1.35rem);letter-spacing:-.015em;line-height:1.25}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:focus-visible{outline:3px solid var(--iconA);outline-offset:2px;border-radius:6px}
-.pm{flex:none;order:-1;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.3,.5,1),background-color .2s,color .2s}
-.pm svg{width:16px;height:16px}
-.faq summary:hover .pm{background:var(--panel2)}
-.faq details[open] .pm{transform:rotate(45deg);background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
-.faq .ans{margin:0;padding:0 0 26px 54px;color:var(--muted);font-size:1.08rem;max-width:66ch;text-wrap:pretty}
-@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.faq details[open] .ans{animation:open .3s ease}
+/* questions: every answer open, as cards (first one wide) */
+.faq{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
+.qa h3{margin:0 0 10px;font-size:clamp(1.15rem,1.8vw,1.4rem);font-weight:740;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.qa .ans{margin:0;padding:0;max-width:none;color:var(--muted);font-size:1.02rem;text-wrap:pretty}
+.qa:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px);align-items:start}
+.qa:first-child h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.qa:last-child:nth-child(even){grid-column:1/-1}
+@media (max-width:767px){.faq{grid-template-columns:minmax(0,1fr)}.qa:first-child{display:block}.qa:first-child h3{margin:0 0 10px;font-size:clamp(1.15rem,1.8vw,1.4rem)}}
 /* ask for the work */
 .contact{margin-top:40px;background:#2E1F4A;color:#FBF7FC;border-radius:28px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:20px;--iconA:#8FDED9;--line:#8FDED9}
 .contact .q{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:760;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
@@ -171,7 +174,6 @@ footer{max-width:1180px;margin:clamp(36px,5vw,56px) auto 0;padding:0 var(--pad) 
 @media (max-width:760px){.foot-top{grid-template-columns:1fr}.foot-links{gap:0 20px;justify-content:flex-start}}
 /* small screens */
 @media (max-width:860px){main>section.pagehero{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before,.tl::after{left:21px;right:auto;top:22px;bottom:22px;width:3px;height:auto}.tl::after{transform:scaleY(var(--p,1));transform-origin:top}.tl li{padding:2px 0 0 66px;min-height:44px}.faq .ans{padding-left:0}}
-@media (max-width:520px){.faq .ans{padding-left:0}}
 /* motion: opt in, one universal off switch */
 @media (prefers-reduced-motion:no-preference){
  @keyframes shelve{from{opacity:0;transform:translateY(26px) rotate(var(--r,5deg))}to{opacity:1;transform:none}}
@@ -218,4 +220,4 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 
 @media (min-width:820px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.nokind .card .body p{text-wrap:pretty}
+.nokind .card .body p{text-wrap:wrap}
