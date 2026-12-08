@@ -132,3 +132,6 @@ button.k-status:active{transform:translateY(1px)}
 .li-btn .li-ext{width:16px;height:16px;flex:none;margin-left:-2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :root[data-theme=dark] .li-btn .li-logo{color:#4C9BE8}
+
+/* page-specific line under the card heading */
+.contact .q-sub{margin:-8px 0 0;color:#D9CFEA;font-size:1.05rem;line-height:1.4;max-width:60ch}

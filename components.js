@@ -9,22 +9,22 @@
      LINKEDIN='https://www.linkedin.com/in/megan-warren-boston/',
      MAIL='contact'+'@'+'megan-warren.com',
      PROMISE='You’ll hear back from me in 1 to 2 days.',
-     KINDS=['A training manual or guide','A custom tool','Canvas course pages','Something else'],
-     X='<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+          X='<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
  var path=location.pathname.replace(/index\.html$/,'');
  var PAGE=path==='/'?'home':path.indexOf('/manuals')===0?'manuals':path.indexOf('/custom-tools')===0?'custom-tools':'other';
 
  /* ---------- the form ---------- */
+ /* FORM_KINDS: the choices in "What can I create for you?". One list; the Worker's KINDS in worker/src/index.js must match. */
+ var FORM_KINDS=['A training manual or guide','Onboarding materials','How-to guides or help articles','A lesson, curriculum or study guide','A small web tool','An interactive resource, practice set or quiz','A presentation or slide deck','Tutoring','Something else','Not sure yet'];
  function formHTML(inDialog){
-  var opts=KINDS.map(function(k,i){return '<option value="'+k+'"'+(i===0?' selected':'')+'>'+k+'</option>'}).join('');
+  var opts=FORM_KINDS.map(function(k,i){return '<option value="'+k+'"'+(i===0?' selected':'')+'>'+k+'</option>'}).join('');
   return '<div class="sd-body">'+
    (inDialog?'<p class="sd-lede"></p>':'')+
    '<div class="cf-grid"><label class="sd-f"><span>Your name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>'+
    '<label class="sd-f"><span>Your email</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label></div>'+
-   '<div class="cf-grid"><label class="sd-f"><span>Your organization <i>(optional)</i></span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>'+
-   '<label class="sd-f"><span>What do you need?</span><select name="kind">'+opts+'</select></label></div>'+
-   '<label class="sd-f"><span>What should it do or cover?</span><textarea name="what" rows="4" required maxlength="3000"></textarea></label>'+
-   '<label class="sd-f"><span>When do you need it? <i>(optional)</i></span><input name="when" type="text" maxlength="160"></label>'+
+   '<label class="sd-f"><span>What can I create for you?</span><select name="kind">'+opts+'</select></label>'+
+   '<label class="sd-f"><span>Tell me more</span><textarea name="what" rows="4" required maxlength="3000" placeholder="Who it is for, what it should do, anything I should know"></textarea></label>'+
+   '<label class="sd-f"><span>When would you like it? <i>(optional)</i></span><input name="when" type="text" maxlength="160" placeholder="A date, a season, or no rush"></label>'+
    '<div class="sd-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'+
    '<p class="sd-err" role="alert" hidden></p>'+
    '<div class="sd-act"><button class="btn" type="submit">Send</button>'+
@@ -37,7 +37,7 @@
  function wire(f,getSource,onDone){
   var body=f.querySelector('.sd-body'),done=f.querySelector('.sd-done'),err=f.querySelector('.sd-err'),btn=f.querySelector('button[type=submit]'),ok=f.querySelector('.sd-ok'),t0=Date.now();
   ok.textContent='Sent. '+PROMISE;
-  function v(k){return (f.elements[k].value||'').trim()}
+  function v(k){var e=f.elements[k];return e?(e.value||'').trim():''}
   function reset(){body.hidden=false;done.hidden=true;err.hidden=true;err.textContent='';btn.disabled=false;btn.textContent='Send';t0=Date.now()}
   function fail(msg,fallback){
    err.textContent='';err.appendChild(document.createTextNode(msg));
