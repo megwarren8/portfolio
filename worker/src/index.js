@@ -9,8 +9,8 @@ const TAG = "[PROJECT INQUIRY]";
 
 const ORIGINS = ["https://megan-warren.com", "https://www.megan-warren.com"];
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-// Keep in sync with FORM_KINDS in components.js (the choices in "What can I create for you?").
-export const KINDS = ["A training manual or guide", "Onboarding materials", "How-to guides or help articles", "A lesson, curriculum or study guide", "A small web tool", "An interactive resource, practice set or quiz", "A presentation or slide deck", "Tutoring", "Something else", "Not sure yet"];
+// Keep in sync with FORM_KINDS in components.js (the choices in "What can I create for you?", flattened from the groups).
+export const KINDS = ["Training manuals and guides", "Onboarding materials", "How-to guides and help articles", "Lessons, curricula, and study guides", "Small web tools and calculators", "Interactive resources (practice sets, quizzes, games)", "Websites and landing pages", "Presentations and slide decks", "Marketing and branding materials", "Something else, such as tutoring", "Not sure yet"];
 // Which page and spot the form was sent from, e.g. "manuals:work-with-me". A fixed shape; anything else is dropped.
 const SOURCE_RE = /^[a-z-]{1,24}:[a-z-]{1,24}$/;
 const MIN_FILL_MS = 2500;

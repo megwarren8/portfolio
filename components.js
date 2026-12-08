@@ -14,15 +14,20 @@
  var PAGE=path==='/'?'home':path.indexOf('/manuals')===0?'manuals':path.indexOf('/custom-tools')===0?'custom-tools':'other';
 
  /* ---------- the form ---------- */
- /* FORM_KINDS: the choices in "What can I create for you?". One list; the Worker's KINDS in worker/src/index.js must match. */
- var FORM_KINDS=['A training manual or guide','Onboarding materials','How-to guides or help articles','A lesson, curriculum or study guide','A small web tool','An interactive resource, practice set or quiz','A presentation or slide deck','Tutoring','Something else','Not sure yet'];
+ /* FORM_KINDS: the choices in "What can I create for you?", grouped. One list; the Worker's KINDS in worker/src/index.js must hold
+    the same values (a Worker test compares them). Plural, parallel nouns, so each reads as an answer to the question. */
+ var FORM_KINDS=[
+  ['Guides and training',['Training manuals and guides','Onboarding materials','How-to guides and help articles','Lessons, curricula, and study guides']],
+  ['Tools and websites',['Small web tools and calculators','Interactive resources (practice sets, quizzes, games)','Websites and landing pages']],
+  ['Presentations and brand',['Presentations and slide decks','Marketing and branding materials']],
+  ['Something else',['Something else, such as tutoring','Not sure yet']]];
  function formHTML(inDialog){
-  var opts=FORM_KINDS.map(function(k,i){return '<option value="'+k+'"'+(i===0?' selected':'')+'>'+k+'</option>'}).join('');
+  var opts='<option value="" disabled selected>Choose one</option>'+FORM_KINDS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</optgroup>'}).join('');
   return '<div class="sd-body">'+
    (inDialog?'<p class="sd-lede"></p>':'')+
    '<div class="cf-grid"><label class="sd-f"><span>Your name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>'+
    '<label class="sd-f"><span>Your email</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label></div>'+
-   '<label class="sd-f"><span>What can I create for you?</span><select name="kind">'+opts+'</select></label>'+
+   '<label class="sd-f"><span>What can I create for you?</span><select name="kind" required>'+opts+'</select><span class="sd-chosen" aria-hidden="true" hidden></span></label>'+
    '<label class="sd-f"><span>Tell me more</span><textarea name="what" rows="4" required maxlength="3000" placeholder="Who it is for, what it should do, anything I should know"></textarea></label>'+
    '<label class="sd-f"><span>When would you like it? <i>(optional)</i></span><input name="when" type="text" maxlength="160" placeholder="A date, a season, or no rush"></label>'+
    '<div class="sd-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'+
@@ -37,6 +42,10 @@
  function wire(f,getSource,onDone){
   var body=f.querySelector('.sd-body'),done=f.querySelector('.sd-done'),err=f.querySelector('.sd-err'),btn=f.querySelector('button[type=submit]'),ok=f.querySelector('.sd-ok'),t0=Date.now();
   ok.textContent='Sent. '+PROMISE;
+  /* a closed native select cannot wrap: when the chosen text is wider than the box, show it in full right below (screen readers already read the select itself) */
+  var ksel=f.elements.kind,kout=f.querySelector('.sd-chosen');
+  function showChosen(){if(!ksel||!kout)return;var t=ksel.value;if(!t){kout.hidden=true;return}var cs=getComputedStyle(ksel),cv=showChosen.cv||(showChosen.cv=document.createElement('canvas').getContext('2d'));cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var inner=ksel.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(cv.measureText(t).width>inner){kout.textContent=t;kout.hidden=false}else kout.hidden=true}
+  if(ksel){ksel.addEventListener('change',showChosen);addEventListener('resize',showChosen);setTimeout(showChosen,0)}
   function v(k){var e=f.elements[k];return e?(e.value||'').trim():''}
   function reset(){body.hidden=false;done.hidden=true;err.hidden=true;err.textContent='';btn.disabled=false;btn.textContent='Send';t0=Date.now()}
   function fail(msg,fallback){
@@ -53,6 +62,7 @@
    e.preventDefault();err.hidden=true;
    if(!v('name')){fail('Add your name.');f.elements.name.focus();return}
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){fail('Add an email address I can reply to.');f.elements.email.focus();return}
+   if(!v('kind')){fail('Choose what I can create for you.');f.elements.kind.focus();return}
    if(!v('what')){fail('Add a sentence about what you need.');f.elements.what.focus();return}
    btn.disabled=true;btn.textContent='Sending';
    var data={name:v('name'),email:v('email'),org:v('org'),kind:v('kind'),what:v('what'),when:v('when'),website:v('website'),source:getSource(),elapsed:Date.now()-t0};
