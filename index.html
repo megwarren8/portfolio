@@ -182,7 +182,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/components.css?v=9b5cabb665">
+<link rel="stylesheet" href="/components.css?v=a44c5c1e08">
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk-var.woff2) format('woff2');font-weight:400 900;font-display:swap}
 *{box-sizing:border-box}
@@ -255,7 +255,7 @@ h1 .l{display:block;text-wrap:balance}
    The slot keeps the widest word's width so nothing else ever moves; the underline (::after) and the text after the word (.rw-tail, moved with transform)
    follow the current word's measured width in --rw-w. Phones: three stacked lines, so the height never changes. */
 .rw-fit{--rw-max:7.1em;--rw-w:7.1em}
-.rw-fit [data-rotate-word]{position:relative;min-width:0;width:var(--rw-max);border-bottom:0;padding:0 .06em .23em;padding-bottom:calc(.16em + round(down,.07em,1px));margin-bottom:-.16em}
+.rw-fit [data-rotate-word]{position:relative;min-width:0;width:var(--rw-max);border-bottom:0;padding:0 .06em .23em;padding-bottom:calc(.16em + round(down,.07em,1px));margin-bottom:-.215em}
 .rw-fit [data-rotate-word]::after{content:"";position:absolute;left:0;bottom:0;height:.07em;height:round(down,.07em,1px);width:calc(var(--rw-w) + .12em);background:var(--iconA);transition:width .3s ease}
 .rw-fit .rw-w{justify-self:start}
 .rw-fit .rw-tail{display:inline-block;transform:translateX(calc(var(--rw-w) - var(--rw-max)));transition:transform .3s ease}
