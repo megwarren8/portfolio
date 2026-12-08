@@ -88,7 +88,7 @@ main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;let
 .svc span{color:var(--muted);font-size:1rem;text-wrap:pretty}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(18px,2.4vw,28px);margin-top:32px}
 .card{background:var(--surface);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule);box-shadow:0 14px 30px -24px rgba(46,31,74,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 22px 36px -22px rgba(46,31,74,.55)}}
+@media (hover:hover){.card:has(h3 a):hover{transform:translateY(-4px);box-shadow:0 22px 36px -22px rgba(46,31,74,.55)}.card:has(h3 a):hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--iconA);text-underline-offset:.15em}}
 .card>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
 .card .covers{display:flex;gap:6px;padding:16px 16px 0;background:var(--panel)}
 .card .covers img{flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:132/212;border-radius:3px;box-shadow:0 8px 14px -8px rgba(46,31,74,.6)}
@@ -103,6 +103,14 @@ main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;let
 .card .links{margin-top:auto;padding-top:8px;font-size:.95rem}
 .card .links a{font-weight:600;display:inline-block;padding-block:4px}
 .card h3 a{display:inline-block;padding-block:2px}
+/* whole card is the click target: the title link's ::after covers the card; other links in the card sit above it. Cards without a title link stay inert. */
+.card{position:relative}
+.card:has(h3 a){cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card .links a{position:relative;z-index:2}
+.card:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:3px}
+.card h3 a:focus-visible{outline:none}
+.card .links{cursor:auto}
 .client{margin-top:20px;padding:22px 26px;border-radius:18px;background:var(--panel2)}
 .more{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;font-weight:700}
 .more a{min-height:44px;display:inline-flex;align-items:center}
@@ -169,6 +177,7 @@ footer{max-width:1180px;margin:clamp(36px,5vw,56px) auto 0;padding:0 var(--pad) 
  @keyframes shelve{from{opacity:0;transform:translateY(26px) rotate(var(--r,5deg))}to{opacity:1;transform:none}}
  .bk,.sh{animation:shelve .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
 }
+@media (prefers-reduced-motion:reduce){.card:has(h3 a):hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 
 /* kicker: the status chip opens the project form, the topic is a link */

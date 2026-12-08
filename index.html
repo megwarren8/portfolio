@@ -343,18 +343,20 @@ body::before{content:"";display:block;height:7px;background:linear-gradient(90de
 .wcard li{padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);font-size:1.05rem;text-wrap:pretty}
 @media (max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
 /* featured */
-.feat{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4.6vw,52px) 0;border-top:1px solid var(--rule)}
+.feat{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4.6vw,52px) 0;border-top:1px solid var(--rule)}
 .feats{margin-top:12px}.feat:first-child{border-top:0}
 .feat:nth-child(even) .shot{order:2}
 .shot{position:relative;display:block;text-decoration:none}
 .shot::before{content:"";position:absolute;inset:6% -3% -7% 5%;background:var(--panel);border-radius:24px;transform:rotate(-2.2deg);transition:transform .35s}
 .feat:nth-child(even) .shot::before{inset:6% 5% -7% -3%;transform:rotate(2.2deg)}
 .shot img{position:relative;display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 34px -16px rgba(46,31,74,.5);border:1px solid var(--rule);transform:rotate(.8deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.shot:hover img{transform:rotate(0) translateY(-5px) scale(1.015)}.shot:hover::before{transform:rotate(-3.6deg)}.feat:nth-child(even) .shot:hover::before{transform:rotate(3.6deg)}}
+@media (hover:hover){.feat:hover .shot img{transform:rotate(0) translateY(-5px) scale(1.015)}.feat:hover .shot::before{transform:rotate(-3.6deg)}.feat:nth-child(even):hover .shot::before{transform:rotate(3.6deg)}.feat:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--k);text-underline-offset:.15em}}
 .kind{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--muted);margin:0 0 10px}
 .kind::before{content:"";width:28px;height:5px;border-radius:3px;background:var(--k)}
 .feat h3{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:760;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
 .feat h3 a{text-decoration:none}
+/* whole featured block is the click target (title link stretched); the other links in it sit above */
+.feat{cursor:pointer}.feat h3 a::after{content:"";position:absolute;inset:0;z-index:1}.feat .links{position:relative;z-index:2;cursor:auto}.feat:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:2px;border-radius:12px}.feat h3 a:focus-visible{outline:none}
 .feat h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--k);text-underline-offset:.15em}
 .feat p{margin:0;color:var(--muted);font-size:1.08rem;max-width:44ch;text-wrap:pretty}
 .feat .links{margin-top:14px;font-size:.98rem}.feat .links a{font-weight:600}
@@ -443,6 +445,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ring,var(--iconA));
 @media (max-width:560px){.pill{display:none}}
 
 /* guide fixes: reduced motion removes spatial transitions (color changes stay); accordion marker beside the label */
+@media (prefers-reduced-motion:reduce){.feat:hover .shot img,.feat:hover .shot::before,.feat:nth-child(even):hover .shot::before{transform:none}}
 @media (prefers-reduced-motion:reduce){.bk,.shot img,.shot::before,.mail .ic,.gi,.pm,.theme .ts-knob,.tl::after{transition:none}.btn{transition:background-color .35s,color .35s}}
 summary{justify-content:flex-start;gap:16px}
 .pm{order:-1}
