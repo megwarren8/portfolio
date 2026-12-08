@@ -122,7 +122,7 @@
   }).join('')+li('Making STEM Make Sense (free books)','https://books.megan-warren.com/')+'</ul></nav>';
   var hire=document.getElementById('hire');
   h+='<nav aria-label="Work with me"><h2>Work with me</h2><ul>'+li('Go to the contact form',hire?'#hire':'/#hire')+'<li><button type="button" data-menu-start>Start a project</button></li>'+
-     li('My resume (one-page PDF)','/Megan-Warren-Resume.pdf')+li('Message me on LinkedIn',LINKEDIN)+li('Email '+MAIL,'mailto:'+MAIL)+'</ul></nav></div>';
+     li('My resume (one-page PDF)','/Megan-Warren-Resume.pdf')+li('Message me on LinkedIn',LINKEDIN)+'<li><a href="mailto:'+MAIL+'" aria-label="Email Megan Warren at '+MAIL+'">'+MAIL+'</a></li>'+'</ul></nav></div>';
   menu=document.createElement('dialog');menu.className='menu';menu.id='site-menu';menu.setAttribute('aria-label','Site menu');
   menu.innerHTML=h;document.body.appendChild(menu);
   menu.addEventListener('click',function(e){

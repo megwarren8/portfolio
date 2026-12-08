@@ -4,7 +4,7 @@ Live at **[megan-warren.com](https://megan-warren.com)**: the portfolio of Megan
 
 ## Pages
 
-- `/` home: who she works with, what she makes, the numbers, four featured pieces, how a project runs, FAQs, and how to hire her (the full galleries live on the service pages)
+- `/` home: who she works with, what she makes, the numbers, four featured pieces, how I work, FAQs, and how to hire her (the full galleries live on the service pages)
 - `/manuals/` training manuals, onboarding guides, how-to guides, and study guides
 - `/custom-tools/` Ask the Turtle's free tools, Prospect Finder (described, private), classroom tools, and the Rehearsal app in development
 - Canvas course pages are a section of `/manuals/` (`#canvas`); `/canvas/` forwards there (see `_redirects`)
