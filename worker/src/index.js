@@ -1,4 +1,4 @@
-// Start a project form on megan-warren.com (Manuals and Custom tools pages).
+// Contact form on megan-warren.com (the home, Manuals and Custom tools pages: a dialog and the open form in each Work with me card).
 // Receives a POST, validates it, and emails it to Megan through Cloudflare Email
 // Service (send_email binding) with a fixed subject prefix. Same pattern as the
 // books' feedback Worker. The destination is bound in wrangler.toml, never in a page.
@@ -10,6 +10,8 @@ const TAG = "[PROJECT INQUIRY]";
 const ORIGINS = ["https://megan-warren.com", "https://www.megan-warren.com"];
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const KINDS = ["A training manual or guide", "A custom tool", "Canvas course pages", "Something else"];
+// Which page and spot the form was sent from, e.g. "manuals:work-with-me". A fixed shape; anything else is dropped.
+const SOURCE_RE = /^[a-z-]{1,24}:[a-z-]{1,24}$/;
 const MIN_FILL_MS = 2500;
 const MAX_BODY = 12000;
 const EMAIL_RE = /^[^\s@<>"',;:\\]+@[^\s@<>"',;:\\]+\.[^\s@<>"',;:\\]{2,}$/;
@@ -27,13 +29,14 @@ const clean = (v, max) => (typeof v === "string" ? v : "").replace(/[\u0000-\u00
 const oneLine = (v, max) => clean(v, max).replace(/\s+/g, " ");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-export function buildEmail({ name, email, org, kind, what, when }) {
+export function buildEmail({ name, email, org, kind, what, when, source }) {
   const subject = `${TAG} ${kind}, from ${name}`.slice(0, 200);
   const lines = [`Name: ${name}`, `Email: ${email}`];
   if (org) lines.push(`Organization: ${org}`);
   lines.push(`Needs: ${kind}`);
   if (when) lines.push(`When: ${when}`);
-  lines.push("", "What it should do or cover:", what, "", "Sent from the Start a project form on megan-warren.com.");
+  if (source) lines.push(`Page: ${source}`);
+  lines.push("", "What it should do or cover:", what, "", "Sent from a contact form on megan-warren.com.");
   return { subject, text: lines.join("\n"), html: "<p>" + lines.map(esc).join("<br>") + "</p>" };
 }
 
@@ -61,11 +64,12 @@ export default {
     }
 
     const name = oneLine(d.name, 120), email = oneLine(d.email, 200), org = oneLine(d.org, 160), when = oneLine(d.when, 160), what = clean(d.what, 3000);
+    const source = SOURCE_RE.test(oneLine(d.source, 60)) ? oneLine(d.source, 60) : "";
     const kind = KINDS.includes(d.kind) ? d.kind : "Something else";
     if (!name || !what || !EMAIL_RE.test(email)) return json({ ok: false, error: "Check your name, email, and message." }, 400, origin);
 
     try {
-      await env.EMAIL.send({ to: DESTINATION, from: FROM, replyTo: { email, name }, ...buildEmail({ name, email, org, kind, what, when }) });
+      await env.EMAIL.send({ to: DESTINATION, from: FROM, replyTo: { email, name }, ...buildEmail({ name, email, org, kind, what, when, source }) });
     } catch (e) {
       console.error("send failed", e && e.code, e && e.message);
       return json({ ok: false, error: "That did not send. Try again in a moment." }, 502, origin);

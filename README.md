@@ -11,7 +11,7 @@ Live at **[megan-warren.com](https://megan-warren.com)**: the portfolio of Megan
 - `/site-privacy/` the site's own privacy notice (noindex, linked from every footer; `/privacy` still forwards to the books hub's privacy page, which every book's footer links)
 - `404.html` the not-found page
 
-Plain static HTML and one stylesheet, `shared.css`. No build step. The one script, `theme.js`, runs the light/dark switch in the header (the site follows the device until a visitor picks, and remembers the pick in that browser). The home page (12-07 redesign) is the exception: it carries its own styles inline and runs two small scripts of its own, `home-theme-init.js` (applies the saved pick before first paint) and `home.js` (the same switch plus the count-up and the timeline); it opens light, and shares the `theme` storage key with every other page, so a pick on one page carries to the rest. Scripts are files, never inline, because the site's content security policy allows only `script-src 'self'`.
+Plain static HTML and one stylesheet, `shared.css`. No build step. Every page also loads two shared files: `components.css` and `components.js` (the contact form, as a dialog and as the open form inside each Work with me card, and the Menu button with its side panel). Edit them once; all three pages follow. The form posts to the contact Worker (`worker/`), which tags each message with the page it came from. The home page's `home.js` and the inner pages' `site.js` hold only what is theirs. The theme script, `theme.js`, runs the light/dark switch in the header (the site follows the device until a visitor picks, and remembers the pick in that browser). The home page (12-07 redesign) is the exception: it carries its own styles inline and runs two small scripts of its own, `home-theme-init.js` (applies the saved pick before first paint) and `home.js` (the same switch plus the count-up and the timeline); it opens light, and shares the `theme` storage key with every other page, so a pick on one page carries to the rest. Scripts are files, never inline, because the site's content security policy allows only `script-src 'self'`.
 
 ## Deploy
 
@@ -26,6 +26,6 @@ python3 tests/check_deploy_excludes.py
 
 After a deploy, `python3 tests/seo_check.py` checks the live site.
 
-When `shared.css`, `site.css`, `site.js` or `theme.js` changes, update its `?v=` stamp on every page (the 404 inlines a copy of `shared.css`, so paste the new sheet into it too).
+When `shared.css`, `site.css`, `site.js`, `components.css`, `components.js`, `home.js`, `home-theme-init.js` or `theme.js` changes, update its `?v=` stamp on every page (the 404 inlines a copy of `shared.css`, so paste the new sheet into it too).
 
 © 2026 Megan Warren. The site code is MIT licensed (see `LICENSE`); the written content and images are all rights reserved (see `COPYRIGHT.md`).

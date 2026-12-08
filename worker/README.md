@@ -1,6 +1,6 @@
 # megan-warren-contact Worker
 
-Sends the "Start a project" form (Manuals and Custom tools pages) to Megan's inbox, the same way the books'
+Sends the contact form (the dialog and the open form in each Work with me card, on the home, Manuals and Custom tools pages; each message carries a `source` tag such as `manuals:work-with-me`, shown as a Page line in the email) to Megan's inbox, the same way the books'
 feedback Worker does: Cloudflare Email Service `send_email` binding, delivery fixed to the verified address,
 per-IP rate limit, origin allow list (megan-warren.com and www only), honeypot, minimum fill time.
 
