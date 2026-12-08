@@ -8,7 +8,7 @@
  var ENDPOINT='https://contact.megan-warren.com',
      LINKEDIN='https://www.linkedin.com/in/megan-warren-boston/',
      MAIL='contact'+'@'+'megan-warren.com',
-     PROMISE='You’ll hear back from me in 1 to 2 days.',
+     PROMISE='You’ll hear back from me in 1 to 2 days at the email you provided.',PROMISE_BELOW='You’ll hear back from me in 1 to 2 days at the email you provide below.',
           X='<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
  var path=location.pathname.replace(/index\.html$/,'');
  var PAGE=path==='/'?'home':path.indexOf('/manuals')===0?'manuals':path.indexOf('/custom-tools')===0?'custom-tools':'other';
@@ -28,7 +28,7 @@
    '<div class="cf-grid"><label class="sd-f"><span>Your name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>'+
    '<label class="sd-f"><span>Your email</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label></div>'+
    '<label class="sd-f"><span>What can I create for you?</span><select name="kind" required>'+opts+'</select><span class="sd-chosen" aria-hidden="true" hidden></span></label>'+
-   '<label class="sd-f"><span>Tell me more</span><textarea name="what" rows="4" required maxlength="3000" placeholder="Who it is for, what it should do, anything I should know"></textarea></label>'+
+   '<label class="sd-f"><span>Tell me more</span><textarea name="what" rows="4" required maxlength="3000" placeholder="Who it is for and what it should do"></textarea></label>'+
    '<label class="sd-f"><span>When would you like it? <i>(optional)</i></span><input name="when" type="text" maxlength="160" placeholder="A date, a season, or no rush"></label>'+
    '<div class="sd-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'+
    '<p class="sd-err" role="alert" hidden></p>'+
@@ -82,7 +82,7 @@
   dlg=document.createElement('dialog');dlg.id='start';dlg.className='startdlg';dlg.setAttribute('aria-labelledby','start-h');
   dlg.innerHTML='<form class="cf" novalidate><div class="sd-head"><h2 id="start-h">Start a project</h2><button class="sd-x" type="button" data-close aria-label="Close">'+X+'</button></div>'+formHTML(true)+'</form>';
   dlgForm=dlg.querySelector('form');
-  dlgForm.querySelector('.sd-lede').textContent='Tell me what you need. '+PROMISE;
+  dlgForm.querySelector('.sd-lede').textContent='Tell me what you need. '+PROMISE_BELOW;
   document.body.appendChild(dlg);
   dlgReset=wire(dlgForm,function(){return PAGE+':dialog'});
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
