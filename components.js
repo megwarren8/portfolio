@@ -110,10 +110,16 @@
  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function build(){
   var pages=[['Home','/','home'],['Manuals','/manuals/','manuals'],['Custom tools','/custom-tools/','custom-tools']];
-  var h='<div class="menu-in"><div class="menu-top"><b>Menu</b><button class="menu-x" type="button" data-menu-close aria-label="Close menu">'+X+'</button></div>';
-  h+='<nav aria-label="Pages"><h2>Pages</h2><ul>'+pages.map(function(p){return li(p[0],p[1],p[2]===PAGE)}).join('')+li('Making STEM Make Sense (free books)','https://books.megan-warren.com/')+'</ul></nav>';
   var secs=[].slice.call(document.querySelectorAll('main h2[id]')).filter(function(x){return !x.closest('dialog')&&x.id!=='hire'});
-  if(secs.length)h+='<nav aria-label="On this page"><h2>On this page</h2><ul>'+secs.map(function(x){return li(esc(x.textContent.trim()),'#'+x.id)}).join('')+'</ul></nav>';
+  var CHEV='<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>';
+  var h='<div class="menu-in"><div class="menu-top"><b>Menu</b><button class="menu-x" type="button" data-menu-close aria-label="Close menu">'+X+'</button></div>';
+  /* the current page's sections sit nested under its entry, open by default; the other pages stay one line each */
+  h+='<nav aria-label="Pages"><h2>Pages</h2><ul>'+pages.map(function(p){
+   if(p[2]!==PAGE||!secs.length)return li(p[0],p[1],p[2]===PAGE);
+   return '<li class="has-sub"><div class="cur-row"><a href="'+p[1]+'" aria-current="page">'+p[0]+'</a>'+
+    '<button class="sub-t" type="button" aria-expanded="true" aria-controls="menu-secs" aria-label="Sections on this page">'+CHEV+'</button></div>'+
+    '<ul class="sub" id="menu-secs">'+secs.map(function(x){return li(esc(x.textContent.trim()),'#'+x.id)}).join('')+'</ul></li>';
+  }).join('')+li('Making STEM Make Sense (free books)','https://books.megan-warren.com/')+'</ul></nav>';
   var hire=document.getElementById('hire');
   h+='<nav aria-label="Work with me"><h2>Work with me</h2><ul>'+li('Go to the contact form',hire?'#hire':'/#hire')+'<li><button type="button" data-menu-start>Start a project</button></li>'+
      li('My resume (one-page PDF)','/Megan-Warren-Resume.pdf')+li('Message me on LinkedIn',LINKEDIN)+li('Email '+MAIL,'mailto:'+MAIL)+'</ul></nav></div>';
@@ -123,13 +129,32 @@
    var t=e.target;
    if(t===menu||t.closest('[data-menu-close]')){menu.close();return}
    if(t.closest('[data-menu-start]')){menu.close();openStart();return}
+   var tg=t.closest('.sub-t');
+   if(tg){var sub=menu.querySelector('#menu-secs'),open=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',String(!open));sub.hidden=open;return}
    var a=t.closest('a');if(a)menu.close();
   });
-  menu.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open');btn.focus()});
+  menu.addEventListener('close',function(){
+   btn.setAttribute('aria-expanded','false');fab.setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open');
+   (fab.hidden?btn:opener).focus();
+  });
  }
- btn.addEventListener('click',function(){
+ /* a second Menu button that floats at the top right once the header has scrolled away, so the panel (and the
+    current-section marker in it) is reachable from anywhere on the page */
+ var fab=document.createElement('button');fab.type='button';fab.className='menu-fab';fab.hidden=true;
+ fab.setAttribute('aria-label','Menu');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','site-menu');fab.setAttribute('aria-haspopup','dialog');
+ fab.innerHTML=btn.innerHTML;document.body.appendChild(fab);
+ var hdr=document.querySelector('header'),opener=btn;
+ if(hdr&&'IntersectionObserver' in window)new IntersectionObserver(function(es){fab.hidden=es[0].isIntersecting}).observe(hdr);
+ function openMenu(from){
+  opener=from;
   if(!menu)build();
-  btn.setAttribute('aria-expanded','true');document.documentElement.classList.add('menu-open');
+  from.setAttribute('aria-expanded','true');
+  /* mark the section the reader is in: the last heading that has reached the upper part of the screen */
+  var here=null;[].slice.call(document.querySelectorAll('main h2[id]')).forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*.4)here=x.id});
+  [].slice.call(menu.querySelectorAll('.sub a')).forEach(function(a){if(a.getAttribute('href')==='#'+here)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.documentElement.classList.add('menu-open');
   menu.showModal();menu.querySelector('[data-menu-close]').focus();
- });
+ }
+ btn.addEventListener('click',function(){openMenu(btn)});
+ fab.addEventListener('click',function(){openMenu(fab)});
 })();

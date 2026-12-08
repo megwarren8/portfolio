@@ -187,19 +187,17 @@ main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)
 .pagehero.big .pagehero-text{align-self:center}
 @media (max-width:860px){main>section.pagehero.big{grid-template-columns:1fr}.panel.wallpanel{min-height:clamp(300px,86vw,420px)}}
 
-/* Manuals graphic: a real Check box from the Trigonometry EPUB, tapped open by a finger */
-.panel.reader{display:grid;place-items:center;align-self:center;padding:clamp(14px,3.2cqi,28px);background:var(--shelf);min-height:0}
-.reader .tap{position:absolute;left:84cqi;top:96cqi;width:9cqi;height:9cqi;margin:-4.5cqi 0 0 -4.5cqi;border-radius:50%;background:rgba(46,31,74,.28);border:.5cqi solid #2E1F4A;box-shadow:0 0 0 1cqi rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:left .75s cubic-bezier(.4,.1,.2,1),top .75s cubic-bezier(.4,.1,.2,1),opacity .3s,transform .16s}
-.reader .tap.vis{opacity:1}.reader .tap.press{transform:scale(.72);background:rgba(43,183,179,.55)}
-
-/* Manuals graphic: real EPUB pages that tap themselves open and turn */
-.reader .demo{container-type:inline-size;position:relative;width:min(100%,430px,calc((100svh - 190px) * .684));min-width:250px}
-.reader .pgs{position:relative;height:0;padding-bottom:146.15%;perspective:1800px}
-.reader .pgx{position:absolute;inset:0;background:#fff;border-radius:6px 14px 14px 6px;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 26px 40px -18px rgba(0,0,0,.6)}
-.reader .pgx:nth-child(1){z-index:4}.reader .pgx:nth-child(2){z-index:3}.reader .pgx:nth-child(3){z-index:2}.reader .pgx:nth-child(4){z-index:1}
-.reader .pgx img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s ease}
-.reader .pgx img.on{opacity:1}
-.reader .pgx.turn{transition:transform 1s cubic-bezier(.55,.05,.35,1),opacity 1s ease-in;transform:rotateY(-108deg);opacity:.12}
+/* Manuals graphic: the free Trigonometry web book, scrolled and tapped by a recorded finger (a muted loop; a still under reduced motion) */
+.panel.reader{display:grid;place-items:center;align-self:center;position:relative;padding:clamp(14px,3.2cqi,28px);background:var(--shelf);min-height:0}
+.reader .demo{position:relative;width:min(100%,430px,calc((100svh - 190px) * .684));min-width:250px;aspect-ratio:640/936;border-radius:10px;overflow:hidden;background:#F6F3EC;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 26px 40px -18px rgba(0,0,0,.6)}
+.reader video{display:block;width:100%;height:100%;object-fit:cover}
+.loop-btn{position:absolute;right:clamp(14px,3.2cqi,28px);bottom:clamp(14px,3.2cqi,28px);width:44px;height:44px;border-radius:50%;border:2px solid #8FDED9;background:#2E1F4A;color:#FBF7FC;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.loop-btn:hover{background:#1F1535}
+.loop-btn .ic{width:20px;height:20px}
+.loop-btn[aria-pressed=false] .lp-play,.loop-btn[aria-pressed=true] .lp-pause{display:none}
+.loop-btn:focus-visible{outline:3px solid #8FDED9;outline-offset:3px}
+.loop-btn[hidden]{display:none}
+.reader .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* cards without a label row keep their colour as a top rule */
 .nokind .card{border-top:5px solid var(--k,#2FB67E)}

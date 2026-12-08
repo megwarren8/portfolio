@@ -12,41 +12,14 @@
  }
 })();
 
-/* the reader panel: real EPUB pages; a finger taps things open, then the page turns */
+/* the reader panel: a muted loop of the free web book (scroll, tap Reveal the scene, tap I have an answer).
+   Plays only while on screen, never under reduced motion (the poster stays as the still), and the person can pause it. */
 (function(){
- var pgs=document.getElementById('pgs'),tap=document.getElementById('tap');if(!pgs||!tap)return;
- var order=[].slice.call(pgs.querySelectorAll('.pgx')),n=order.length;
- function imgs(p){return [].slice.call(p.querySelectorAll('img'))}
- function show(p,k){imgs(p).forEach(function(e,i){e.classList.toggle('on',i===k)})}
- function z(){order.forEach(function(p,i){p.style.zIndex=n-i})}
- function taps(p){return (p.getAttribute('data-taps')||'').split(';').map(function(s){var a=s.split(',');return[+a[0],+a[1]]})}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(order[0],1);return}
- var live=0,run=false;
- function wait(ms,id){return new Promise(function(r){setTimeout(function(){r(id===live)},ms)})}
- function go(x,y){tap.style.left=x+'cqi';tap.style.top=y+'cqi'}
- async function cycle(id){
-  while(id===live){
-   var p=order[0],t=taps(p);
-   imgs(order[0]).forEach(function(e,i){e.classList.toggle('on',i===0)});
-   tap.classList.remove('vis');go(84,96);
-   if(!await wait(700,id))return;
-   for(var k=0;k<t.length;k++){
-    tap.classList.add('vis');go(t[k][0],t[k][1]);
-    if(!await wait(950,id))return;
-    tap.classList.add('press');
-    if(!await wait(170,id))return;tap.classList.remove('press');
-    show(p,k+1);
-    if(!await wait(k<t.length-1?1700:2500,id))return;
-   }
-   tap.classList.remove('vis');
-   if(!await wait(300,id))return;
-   p.classList.add('turn');
-   if(!await wait(1000,id))return;
-   p.style.transition='none';p.classList.remove('turn');order.push(order.shift());z();void p.offsetWidth;p.style.transition='';
-   show(p,0);
-  }
- }
- function start(){if(!run){run=true;live++;cycle(live)}}
- function stop(){run=false;live++}
- if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.3}).observe(pgs)}else start();
+ var v=document.getElementById('bookloop'),b=document.getElementById('loopbtn');if(!v)return;
+ var still=matchMedia('(prefers-reduced-motion:reduce)'),paused=false,seen=false;
+ function label(){if(!b)return;b.setAttribute('aria-pressed',String(paused));b.querySelector('.sr').textContent=paused?'Play the demo':'Pause the demo'}
+ function play(){if(still.matches||paused||!seen)return;var r=v.play();if(r&&r.catch)r.catch(function(){})}
+ if(b&&!still.matches){b.hidden=false;label();b.addEventListener('click',function(){paused=!paused;label();if(paused)v.pause();else play()})}
+ still.addEventListener&&still.addEventListener('change',function(){if(still.matches){v.pause();if(b)b.hidden=true}else{if(b){b.hidden=false;label()}play()}});
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)play();else v.pause()},{threshold:.3}).observe(v)}else{seen=true;play()}
 })();

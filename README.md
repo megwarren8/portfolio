@@ -4,7 +4,7 @@ Live at **[megan-warren.com](https://megan-warren.com)**: the portfolio of Megan
 
 ## Pages
 
-- `/` home: who she works with, what she makes, the numbers, four featured pieces, how a project runs, FAQ, and how to hire her (the full galleries live on the service pages)
+- `/` home: who she works with, what she makes, the numbers, four featured pieces, how a project runs, FAQs, and how to hire her (the full galleries live on the service pages)
 - `/manuals/` training manuals, onboarding guides, how-to guides, and study guides
 - `/custom-tools/` Ask the Turtle's free tools, Prospect Finder (described, private), classroom tools, and the Rehearsal app in development
 - Canvas course pages are a section of `/manuals/` (`#canvas`); `/canvas/` forwards there (see `_redirects`)
@@ -29,3 +29,5 @@ After a deploy, `python3 tests/seo_check.py` checks the live site.
 When `shared.css`, `site.css`, `site.js`, `components.css`, `components.js`, `home.js`, `home-theme-init.js` or `theme.js` changes, update its `?v=` stamp on every page (the 404 inlines a copy of `shared.css`, so paste the new sheet into it too).
 
 © 2026 Megan Warren. The site code is MIT licensed (see `LICENSE`); the written content and images are all rights reserved (see `COPYRIGHT.md`).
+
+The Manuals hero plays `img/manuals-web-book-loop.mp4`, a recorded scroll of Section 2.6 in the free Trigonometry web book (poster: `img/manuals-web-book-poster.webp`). `site.js` plays it only while it is on screen, never under reduced motion, and the Pause button stops it. The capture script and notes live in `~/Documents/Portfolio-Forms-Nav-1208/tools/`, outside the repo.
