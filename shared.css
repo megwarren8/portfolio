@@ -153,9 +153,9 @@ footer p{margin:.3em 0}
    A native button with role="switch": aria-checked says whether night is on, the name stays "Night mode", the word
    stays visually hidden on a 44 px target, and the knob follows the device until the visitor picks. */
 .theme{appearance:none;background:transparent;border:0;color:var(--ink);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 5px;position:relative}
-.theme .ts-track{position:relative;display:block;flex:none;box-sizing:border-box;width:46px;height:26px;border:1.5px solid var(--muted);border-radius:999px;background:var(--surface)}
+.theme .ts-track{position:relative;display:block;flex:none;box-sizing:border-box;width:46px;height:26px;border:2px solid var(--muted);border-radius:999px;background:var(--surface)}
 @media (hover:hover){.theme:hover .ts-track{border-color:var(--accent)}}
-.theme .ts-knob{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--ink);transition:transform .18s ease}
+.theme .ts-knob{position:absolute;top:1.5px;left:1.5px;width:19px;height:19px;border-radius:50%;background:var(--ink);transition:transform .18s ease}
 .theme .ts-ic{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px}
 .theme .ts-sun{left:5px;color:var(--bg)}
 .theme .ts-moon{left:25px;color:var(--muted)}
@@ -170,17 +170,6 @@ footer p{margin:.3em 0}
 :root[data-theme=dark] .theme .tl-night{display:inline}
 :root[data-theme=dark] .theme .tl-day{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .tl-night{display:inline}:root:not([data-theme=light]) .theme .tl-day{display:none}}
-@media (max-width:760px){
-.theme{flex-direction:column;gap:3px;padding:0 4px}
-.theme .ts-track{width:36px;height:20px}
-.theme .ts-knob{width:13px;height:13px}
-:root[data-theme=dark] .theme .ts-knob{transform:translateX(16px)}
-.theme .ts-ic{width:10px;height:10px;margin-top:-5px}
-.theme .ts-sun{left:3.5px}
-.theme .ts-moon{left:19.5px}
-.theme .tb-label{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:nowrap;border:0;font-size:9px;font-weight:600;color:var(--muted);line-height:1}
-}
-@media (max-width:760px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .ts-knob{transform:translateX(16px)}}
 @media (min-width:700px){
   header.top{position:sticky;top:0;z-index:9;background:var(--bg);padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
   section,.proof{scroll-margin-top:76px}

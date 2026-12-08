@@ -2,9 +2,11 @@
 
    EDIT THE WORD LIST HERE, in one place. The page itself ships the resting phrase as plain text
    ("...to make your day to day more enjoyable."), which is what search engines, no-JS visitors, reduced-motion
-   visitors and screen readers get. This file runs the list PASSES times (about 1.3 s a word: 1.0 s still, 0.3 s roll),
+   visitors and screen readers get. This file runs the list once per entry of ROTATE_HOLDS (the second pass is faster),
    then lands back on the resting phrase and stays there. It does nothing under prefers-reduced-motion. */
-var ROTATE_WORDS=['learning','teaching','training','onboarding','rehearsing','painting','crafting','branding','marketing','outreach','prospecting'];
+var ROTATE_WORDS=['learning','studying','practicing','teaching','tutoring','explaining','training','onboarding','documenting','planning','presenting','rehearsing','painting','branding','marketing'];
+/* How long each word stays, in milliseconds, per pass: the first pass at 1.3 s a word, the second faster at 0.9 s, then it lands. */
+window.ROTATE_HOLDS=window.ROTATE_HOLDS||[1300,900];
 
 /* Controls are invisible until needed (WCAG 2.2.2 is met by a control that is always reachable):
    - mouse: they appear while the pointer is over the headline or the control row;
@@ -20,7 +22,7 @@ var ROTATE_WORDS=['learning','teaching','training','onboarding','rehearsing','pa
  if(!host||!bar)return;
  var mq=matchMedia('(prefers-reduced-motion:reduce)');
  if(mq.matches)return;
- var REST=host.textContent.trim(),PASSES=2,HOLD=1300,ROLL=300,TOUCH_SHOW=3000,
+ var REST=host.textContent.trim(),HOLDS=window.ROTATE_HOLDS,PASSES=HOLDS.length,ROLL=300,TOUCH_SHOW=3000,
      items=[REST].concat(ROTATE_WORDS),els=[],seq=[],pos=0,cur=0,timer=null,userPaused=false,seen=true,done=false,hoverIn=false,showT=null;
  var sr=document.createElement('span');sr.className='sr';sr.textContent=REST;
  host.textContent='';host.appendChild(sr);
@@ -44,7 +46,9 @@ var ROTATE_WORDS=['learning','teaching','training','onboarding','rehearsing','pa
  }
  function land(){done=true;h.classList.remove('rw-live');sync();btn.hidden=true;rep.hidden=false}
  function should(){return !done&&!userPaused&&seen&&!document.hidden&&!mq.matches}
- function sync(){if(should()){if(!timer)timer=setInterval(step,HOLD)}else if(timer){clearInterval(timer);timer=null}}
+ function delay(){return HOLDS[Math.min(Math.floor(pos/ROTATE_WORDS.length),HOLDS.length-1)]}
+ function tick(){timer=null;step();if(should())timer=setTimeout(tick,delay())}
+ function sync(){if(should()){if(!timer)timer=setTimeout(tick,delay())}else if(timer){clearTimeout(timer);timer=null}}
  function setPaused(v){userPaused=v;btn.setAttribute('aria-pressed',String(v));btn.querySelector('.rw-t').textContent=v?'Play':'Pause';btn.setAttribute('aria-label',v?'Play the changing word':'Pause the changing word');if(v)reveal();else reveal(TOUCH_SHOW);sync()}
  btn.addEventListener('click',function(){setPaused(!userPaused)});
  rep.addEventListener('click',function(){done=false;pos=0;h.classList.add('rw-live');btn.hidden=false;rep.hidden=true;setPaused(false);btn.focus();sync()});
@@ -58,7 +62,7 @@ var ROTATE_WORDS=['learning','teaching','training','onboarding','rehearsing','pa
  bar.addEventListener('focusin',function(){reveal()});bar.addEventListener('focusout',function(){unreveal()});
  document.addEventListener('visibilitychange',sync);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()},{threshold:0}).observe(h);
- function stopAll(){if(mq.matches){clearInterval(timer);timer=null;els.forEach(function(e,k){e.className='rw-w'+(k===0?' on':'')});cur=0;pos=0;btn.hidden=true;rep.hidden=true;h.classList.remove('rw-live')}else{btn.hidden=done;rep.hidden=!done;if(!done)h.classList.add('rw-live');sync()}}
+ function stopAll(){if(mq.matches){clearTimeout(timer);timer=null;els.forEach(function(e,k){e.className='rw-w'+(k===0?' on':'')});cur=0;pos=0;btn.hidden=true;rep.hidden=true;h.classList.remove('rw-live')}else{btn.hidden=done;rep.hidden=!done;if(!done)h.classList.add('rw-live');sync()}}
  if(mq.addEventListener)mq.addEventListener('change',stopAll);
  sync();
 })();
