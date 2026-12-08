@@ -345,9 +345,9 @@ body::before{content:"";display:block;height:7px;background:linear-gradient(90de
 /* featured */
 .kind{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--muted);margin:0 0 10px}
 .kind::before{content:"";width:28px;height:5px;border-radius:3px;background:var(--k)}
-/* featured work: whole-card links (the title link is stretched over the card; other links in a card sit above it). Layout A is the default; body class fl-b is layout B. */
-.fl-a .fcards{align-items:stretch}
-.fcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);margin-top:32px}
+/* featured work: whole-card links (the title link is stretched over the card; other links in a card sit above it).
+   Desktop: one large feature card spanning two rows, two stacked cards beside it, and the credit as a slim strip. Phones: one column in the same order. */
+.fcards{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,28px);margin-top:32px}
 .fcard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(46,31,74,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;cursor:pointer}
 .fcard>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
 .fb{padding:18px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
@@ -356,27 +356,25 @@ body::before{content:"";display:block;height:7px;background:linear-gradient(90de
 .fcard h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .fcard h3 a:focus-visible{outline:none}
 .fcard:has(h3 a:focus-visible){outline:3px solid var(--ring,var(--iconA));outline-offset:3px}
-.fcard p{margin:0;color:var(--muted);font-size:1.02rem;text-wrap:pretty}
+.fcard p{margin:0;color:var(--muted);font-size:1.02rem;text-wrap:pretty;overflow-wrap:anywhere}
 .fcard .links{margin-top:6px;font-size:.95rem}.fcard .links a{position:relative;z-index:2;cursor:pointer;font-weight:600}
 @media (hover:hover){.fcard:hover{transform:translateY(-4px);box-shadow:0 22px 36px -22px rgba(46,31,74,.55)}.fcard:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--k);text-underline-offset:.15em}}
 @media (prefers-reduced-motion:reduce){.fcard{transition:none}.fcard:hover{transform:none}}
 .fcard .kind{margin:0 0 4px}
-@media (max-width:760px){.fcards{grid-template-columns:minmax(0,1fr)}}
-/* layout B: one large feature card spanning two rows, two stacked cards beside it, the credit as a slim strip */
+/* the credit is a slim strip: thumbnail at the left, text wraps beside it */
+.f-credit{flex-direction:row;align-items:center}
+.f-credit>img{width:88px;flex:none;aspect-ratio:16/10;align-self:center;margin:10px 0 10px 12px;border:1px solid var(--rule);border-radius:8px}
+.f-credit .fb{padding:12px 16px;gap:2px}
+.f-credit .kind{display:none}
+.f-credit h3{font-size:1.1rem}
+.f-credit p{font-size:.95rem}
 @media (min-width:761px){
-.fl-b .fcards{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.fl-b .f-trig{grid-row:1/3}
-.fl-b .f-tools,.fl-b .f-brand{flex-direction:row}
-.fl-b .f-tools>img,.fl-b .f-brand>img{width:42%;height:auto;align-self:stretch;aspect-ratio:auto;object-fit:cover;border-bottom:0;border-right:1px solid var(--rule)}
-.fl-b .f-tools h3,.fl-b .f-brand h3{font-size:clamp(1.2rem,1.8vw,1.5rem)}
-.fl-b .f-credit{grid-column:1/-1;flex-direction:row;align-items:center}
-.fl-b .f-credit>img{width:104px;flex:none;aspect-ratio:16/10;align-self:center;margin:10px 0 10px 12px;border:1px solid var(--rule);border-radius:8px}
-.fl-b .f-credit .fb{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:12px 20px}
-.fl-b .f-credit .kind{display:none}
-.fl-b .f-credit h3{font-size:1.1rem}
-.fl-b .f-credit p{font-size:.95rem}
+.fcards{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.f-trig{grid-row:1/3}
+.f-credit{grid-column:1/-1}
+.f-credit>img{width:104px}
+.f-credit .fb{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:12px 20px}
 }
-@media (max-width:760px){.fl-b .f-credit{flex-direction:row;align-items:center}.fl-b .f-credit>img{width:88px;flex:none;aspect-ratio:16/10;align-self:center;margin:10px 0 10px 10px;border:1px solid var(--rule);border-radius:8px}.fl-b .f-credit .fb{padding:12px 14px;gap:2px}.fl-b .f-credit .kind{display:none}.fl-b .f-credit h3{font-size:1.1rem}}
 /* services */
 .svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
 .gi{width:56px;height:56px;border-radius:16px;background:var(--panel2);display:grid;place-items:center;margin-bottom:16px;transition:transform .25s}
@@ -487,7 +485,7 @@ footer{padding:44px var(--pad) 44px}
 .b5{background-image:url(/img/cover-history-of-trigonometry.webp)}
 .b6{background-image:url(/img/cover-history-of-discrete-math.webp)}
 </style>
-</head><body class="fl-a">
+</head><body>
 <a class="skip" href="#main">Skip to the content</a>
 
 <header class="hd">
