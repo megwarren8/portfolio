@@ -1,7 +1,7 @@
 /* home-rotate.js: the rotating word in the home headline ("Interactive resources that make ____ more enjoyable.").
    The page ships "learning" as plain text, so search engines and no-JS visitors read one whole sentence.
    This file swaps in a rolling word. It does nothing under prefers-reduced-motion (the word stays "learning"),
-   pauses on hover and focus, while the tab or the headline is off screen, and has a visible pause button (WCAG 2.2.2).
+   pauses while the pointer is over the headline, while the tab or the headline is off screen, and has a visible pause button (WCAG 2.2.2).
    Screen readers get "learning" once (a visually hidden copy); the rolling words are aria-hidden, no live region. */
 (function(){
  'use strict';
@@ -28,8 +28,7 @@
  function should(){return !userPaused&&!hover&&!focus&&seen&&!document.hidden&&!mq.matches}
  function sync(){if(should()){if(!timer)timer=setInterval(step,HOLD)}else if(timer){clearInterval(timer);timer=null}}
  btn.addEventListener('click',function(){userPaused=!userPaused;btn.setAttribute('aria-pressed',String(userPaused));btn.querySelector('.rw-t').textContent=userPaused?'Play':'Pause';btn.setAttribute('aria-label',userPaused?'Play the changing word in the headline':'Pause the changing word in the headline');sync()});
- [h,bar].forEach(function(e){e.addEventListener('mouseenter',function(){hover=true;sync()});e.addEventListener('mouseleave',function(){hover=false;sync()})});
- btn.addEventListener('focus',function(){focus=true;sync()});btn.addEventListener('blur',function(){focus=false;sync()});
+ h.addEventListener('mouseenter',function(){hover=true;sync()});h.addEventListener('mouseleave',function(){hover=false;sync()});
  document.addEventListener('visibilitychange',sync);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()},{threshold:0}).observe(h);
  function stopAll(){if(mq.matches){clearInterval(timer);timer=null;els.forEach(function(e,k){e.className='rw-w'+(k===0?' on':'')});i=0;btn.hidden=true}else{btn.hidden=false;sync()}}
