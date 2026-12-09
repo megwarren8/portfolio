@@ -203,6 +203,8 @@ main>section:target h2,#canvas-sec h2{scroll-margin-top:90px}
 /* bigger graphic: fills the height of the intro */
 main>section.pagehero.big{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch}
 .pagehero.big .pagehero-text{align-self:center}
+/* Manuals hero, desktop: the pill sits level with the top of the video panel, and one blank line before the h1 and before the LinkedIn button brings the text column close to the panel height. Phones keep the tight spacing. */
+@media (min-width:900px){main>section.pagehero.big.mh .pagehero-text,main>section.pagehero.big.mh .panel.reader{align-self:start}}@media (min-width:1000px){main>section.pagehero.big.mh h1{margin-top:calc(clamp(12px,2vh,22px) + 1.8rem)}main>section.pagehero.big.mh .cta-row{margin-top:calc(clamp(18px,3vh,28px) + 1.8rem)}}
 @media (max-width:860px){main>section.pagehero.big{grid-template-columns:1fr}.panel.wallpanel{min-height:clamp(300px,86vw,420px)}}
 
 /* Manuals graphic: the free Trigonometry web book, scrolled and tapped by a recorded finger (a muted loop; a still under reduced motion) */

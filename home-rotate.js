@@ -4,7 +4,7 @@
    ("...to make your day to day more enjoyable."), which is what search engines, no-JS visitors, reduced-motion
    visitors and screen readers get. This file runs the list once per entry of ROTATE_HOLDS (two passes),
    then lands back on the resting phrase and stays there. It does nothing under prefers-reduced-motion. */
-var ROTATE_WORDS=['learning','studying','practicing','teaching','tutoring','explaining','training','onboarding','documenting','planning','presenting','rehearsing','painting','marketing'];
+var ROTATE_WORDS=['learning','studying','practicing','teaching','tutoring','training','onboarding','documenting','planning','presenting','rehearsing','painting','marketing'];
 /* How long each word stays, in milliseconds, per pass: both passes at 1.3 s a word, then it lands. */
 window.ROTATE_HOLDS=window.ROTATE_HOLDS||[1300,1300];
 /* UNDERLINE FITS THE WORD (chosen by Megan 12-08, on by default): true makes the underline fit each word's exact width, with the text after the word sliding to follow.

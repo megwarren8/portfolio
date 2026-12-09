@@ -8,7 +8,7 @@
  var ENDPOINT='https://contact.megan-warren.com',
      LINKEDIN='https://www.linkedin.com/in/megan-warren-boston/',
      MAIL='contact'+'@'+'megan-warren.com',
-     PROMISE='You’ll hear back from me in 1 to 2 days at the email you provided.',PROMISE_BELOW='You’ll hear back from me in 1 to 2 days at the email you provide\u00a0below.',
+     PROMISE='You’ll hear back from me in 1\u00a0to\u00a02\u00a0days at the email you provided.',PROMISE_BELOW='You’ll hear back from me in 1\u00a0to\u00a02\u00a0days at the email you provide\u00a0below.',
           X='<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
  var path=location.pathname.replace(/index\.html$/,'');
  var PAGE=path==='/'?'home':path.indexOf('/manuals')===0?'manuals':path.indexOf('/custom-tools')===0?'custom-tools':'other';
