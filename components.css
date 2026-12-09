@@ -141,3 +141,11 @@ button.k-status:active{transform:translateY(1px)}
 .sd-f select optgroup{font-weight:700}
 .sd-chosen{font-weight:500;font-size:.92rem;line-height:1.35;color:var(--muted)}
 .contact .sd-chosen{color:#D9CFEA}
+
+/* Custom tools hero wall on phones and narrow widths: retile so no purple shows. Up to 900 px the wall shows 5 columns of 6 tiles (the same nine images repeated, no new files); above that only the first 3 columns of 3. Scoped to .wall.shots.big. */
+.wall.shots.big .x{display:none}
+@media (max-width:900px){
+.wall.shots.big{--cw:clamp(180px,32cqi,280px)}
+.wall.shots.big .sh.x{display:block}
+.wall.shots.big .col.x{display:flex}
+}
