@@ -81,7 +81,7 @@ h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-he
 /* strip band: full-width panel with the seven covers, right under the hero */
 main>section.band{max-width:none;margin:clamp(48px,7vw,88px) 0 0;padding:clamp(48px,7vw,88px) 0;background:var(--panel);transition:background-color .35s}
 .band .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.stmt{margin:0;font-size:clamp(1.3rem,3vw,2.3rem);font-weight:700;letter-spacing:-.028em;line-height:1.15;max-width:26em;text-wrap:balance}
+.stmt{margin:0;font-size:clamp(1.3rem,2.3vw,1.8rem);font-weight:700;letter-spacing:-.028em;line-height:1.15;max-width:none;text-wrap:balance}
 .seven{display:flex;gap:14px;margin-top:clamp(28px,4vw,48px)}
 .seven .bk{width:auto;flex:1 1 0;min-width:0}
 .seven-cap{margin:18px 0 0;font-size:1.15rem;color:var(--muted)}
