@@ -78,6 +78,14 @@ h1{margin:clamp(12px,2vh,22px) 0 0;font-weight:780;letter-spacing:-.03em;line-he
 .sh{display:block;width:var(--cw);aspect-ratio:16/10;flex:none;border-radius:8px;background-size:cover;background-position:top left;background-color:#EDE7F4;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 18px -8px rgba(0,0,0,.55)}
 .panel.framed{background:var(--panel);display:grid;place-items:center;padding:clamp(14px,3cqi,26px)}
 .panel.framed img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 22px 36px -18px rgba(46,31,74,.55);border:1px solid var(--rule);transform:rotate(1.2deg)}
+/* strip band: full-width panel with the seven covers, right under the hero */
+main>section.band{max-width:none;margin:clamp(48px,7vw,88px) 0 0;padding:clamp(48px,7vw,88px) 0;background:var(--panel);transition:background-color .35s}
+.band .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.stmt{margin:0;font-size:clamp(1.3rem,3vw,2.3rem);font-weight:700;letter-spacing:-.028em;line-height:1.15;max-width:26em;text-wrap:balance}
+.seven{display:flex;gap:14px;margin-top:clamp(28px,4vw,48px)}
+.seven .bk{width:auto;flex:1 1 0;min-width:0}
+.seven-cap{margin:18px 0 0;font-size:1.15rem;color:var(--muted)}
+@media (max-width:700px){.seven{flex-wrap:wrap;gap:10px}.seven .bk{flex:0 0 calc((100% - 30px)/4)}}
 /* sections */
 main>section>h2{margin:0;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:760;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
 .intro{margin:12px 0 0;color:var(--muted);font-size:1.1rem;max-width:62ch;text-wrap:pretty}
